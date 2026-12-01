@@ -1,51 +1,8 @@
-tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        border: 'hsl(var(--border))',
-        input: 'hsl(var(--input))',
-        ring: 'hsl(var(--ring))',
-        background: 'hsl(var(--background))',
-        foreground: 'hsl(var(--foreground))',
-        primary: {
-          DEFAULT: 'hsl(var(--primary))',
-          foreground: 'hsl(var(--primary-foreground))'
-        },
-        secondary: {
-          DEFAULT: 'hsl(var(--secondary))',
-          foreground: 'hsl(var(--secondary-foreground))'
-        },
-        muted: {
-          DEFAULT: 'hsl(var(--muted))',
-          foreground: 'hsl(var(--muted-foreground))'
-        },
-        accent: {
-          DEFAULT: 'hsl(var(--accent))',
-          foreground: 'hsl(var(--accent-foreground))'
-        },
-        card: {
-          DEFAULT: 'hsl(var(--card))',
-          foreground: 'hsl(var(--card-foreground))'
-        }
-      },
-      borderRadius: {
-        lg: 'var(--radius)',
-        md: 'calc(var(--radius) - 2px)',
-        sm: 'calc(var(--radius) - 4px)'
-      },
-      fontFamily: {
-        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        serif: ['Newsreader', 'ui-serif', 'Georgia', 'serif']
-      }
-    }
-  }
-};
-
 // ---------------------------------------------------------------- i18n
 const UI = {
   en: {
-    navSkills: 'Skills', navExperience: 'Experience', navEducation: 'Education', navCourses: 'Courses',
+    navSkills: 'Skills', navExperience: 'Experience', navEducation: 'Education', navCourses: 'Courses', navProjects: 'Side projects',
+    projectsSub: 'Small browser-based tools I built for AI, data and backend work.', allTools: 'All tools', openTool: 'Open tool',
     download: 'Download CV', status: 'Open to new opportunities',
     skillsSub: 'Core technologies and practical proficiency.',
     experienceSub: 'Selected work history and key project contributions.',
@@ -57,7 +14,8 @@ const UI = {
     pageDesc: 'Do Van Huy - Fullstack & AI Engineer. Java, Angular, data pipelines, LLM/RAG. Open to new opportunities.'
   },
   vi: {
-    navSkills: 'Kỹ năng', navExperience: 'Kinh nghiệm', navEducation: 'Học vấn', navCourses: 'Khóa học',
+    navSkills: 'Kỹ năng', navExperience: 'Kinh nghiệm', navEducation: 'Học vấn', navCourses: 'Khóa học', navProjects: 'Dự án phụ',
+    projectsSub: 'Các công cụ nhỏ chạy trên trình duyệt tôi tự làm cho công việc AI, dữ liệu và backend.', allTools: 'Tất cả công cụ', openTool: 'Mở công cụ',
     download: 'Tải CV', status: 'Sẵn sàng đón nhận cơ hội mới',
     skillsSub: 'Các công nghệ cốt lõi và mức độ thành thạo thực tế.',
     experienceSub: 'Quá trình làm việc và các đóng góp chính trong dự án.',
@@ -95,6 +53,16 @@ function renderEducation() {
   `;
 }
 
+function renderTools() {
+  document.getElementById('toolGrid').innerHTML = toolsList.map(tool => `
+    <a href="tools/${tool.file}" class="cv-card block p-6">
+      <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary"><i class="${tool.icon}"></i></div>
+      <h3 class="mt-4 text-lg font-medium leading-snug">${tool.title[lang]}</h3>
+      <p class="mt-2 text-sm leading-6 text-muted-foreground">${tool.desc[lang]}</p>
+      <span class="mt-4 inline-flex items-center gap-2 text-sm font-medium text-primary">${ui('openTool')} <i class="fa-solid fa-arrow-right text-xs"></i></span>
+    </a>`).join('');
+}
+
 function applyLanguage() {
   view = lang === 'vi' ? localizeData({ profile, skills, experiences, courses }, vi) : { profile, skills, experiences, courses };
 
@@ -113,6 +81,7 @@ function applyLanguage() {
   renderSkills();
   renderExperiences(true);
   renderCourses();
+  renderTools();
 }
 
 function setupLanguage() {

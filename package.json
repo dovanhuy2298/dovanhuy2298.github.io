@@ -2,7 +2,7 @@
   "name": "dovanhuy2298.github.io",
   "version": "1.0.0",
   "scripts": {
-    "build:cv": "node tools/build-cv.js"
+    "build:cv": "node scripts/build-cv.js"
   },
   "repository": {
     "type": "git",

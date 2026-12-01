@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Developer Tools - Do Van Huy</title>
+  <meta name="description" content="Small browser-based developer tools: LLM token counter and RAG chunk preview, Kafka sizing calculator, JWT decoder and bcrypt hash generator." />
+  <meta name="theme-color" content="#FAF9F5" />
+  <meta property="og:title" content="Developer Tools - Do Van Huy" />
+  <meta property="og:description" content="Small browser-based developer tools: LLM token counter and RAG chunk preview, Kafka sizing calculator, JWT decoder and bcrypt hash generator." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://dovanhuy2298.github.io/assets/image/ava.jpg" />
+  <link rel="canonical" href="https://dovanhuy2298.github.io/tools/index.html" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" />
+  <script>
+    try {
+      var t = localStorage.getItem('cv-theme');
+      if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+    } catch (e) {}
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script src="../tailwind-config.js" defer></script>
+  <script src="../tools-data.js" defer></script>
+  <script src="tools.js" defer></script>
+  <script src="index.js" defer></script>
+</head>
+
+<body class="min-h-screen font-sans antialiased">
+  <div id="siteNav"></div>
+
+  <main class="mx-auto max-w-5xl px-4 py-10">
+    <header class="mb-8">
+      <h1 class="text-4xl font-medium tracking-tight md:text-5xl" data-i18n="h1"></h1>
+      <p class="mt-3 max-w-2xl text-lg leading-8 text-muted-foreground" data-i18n="intro"></p>
+    </header>
+    <div id="toolGrid" class="grid gap-4 md:grid-cols-2"></div>
+  </main>
+
+  <div id="siteFooter"></div>
+</body>
+</html>

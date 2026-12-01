@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>bcrypt Hash & Verify - Do Van Huy</title>
+  <meta name="description" content="Generate bcrypt password hashes with a chosen cost factor and check a password against a bcrypt hash, all in your browser." />
+  <meta name="theme-color" content="#FAF9F5" />
+  <meta property="og:title" content="bcrypt Hash & Verify - Do Van Huy" />
+  <meta property="og:description" content="Generate bcrypt password hashes with a chosen cost factor and check a password against a bcrypt hash, all in your browser." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://dovanhuy2298.github.io/assets/image/ava.jpg" />
+  <link rel="canonical" href="https://dovanhuy2298.github.io/tools/bcrypt.html" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" />
+  <script>
+    try {
+      var t = localStorage.getItem('cv-theme');
+      if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+    } catch (e) {}
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script src="../tailwind-config.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bcryptjs/2.4.3/bcrypt.min.js" defer></script>
+  <script src="tools.js" defer></script>
+  <script src="bcrypt.js" defer></script>
+</head>
+
+<body class="min-h-screen font-sans antialiased">
+  <div id="siteNav"></div>
+
+  <main class="mx-auto max-w-5xl px-4 py-10">
+    <header class="mb-8">
+      <h1 class="text-4xl font-medium tracking-tight md:text-5xl" data-i18n="h1"></h1>
+      <p class="mt-3 max-w-2xl text-lg leading-8 text-muted-foreground" data-i18n="intro"></p>
+    </header>
+    <div class="grid gap-6 md:grid-cols-2">
+      <section class="cv-card p-6">
+        <h2 class="mb-4 text-xl font-medium" data-i18n="hashTitle"></h2>
+        <label class="label" for="password" data-i18n="passwordLabel"></label>
+        <input id="password" class="field" type="password" autocomplete="off" />
+        <p id="limitWarn1" class="mt-2 hidden text-sm text-amber-700 dark:text-amber-400" data-i18n="limitWarn"></p>
+
+        <div class="mt-5 flex items-center justify-between">
+          <label class="label mb-0" for="cost" data-i18n="costTitle"></label>
+          <span id="costValue" class="mono font-semibold"></span>
+        </div>
+        <input id="cost" class="mt-2 w-full accent-[hsl(var(--primary))]" type="range" min="4" max="14" value="10" />
+        <p id="costInfo" class="mt-1 text-sm text-muted-foreground"></p>
+        <p id="costWarn" class="mt-1 hidden text-sm text-amber-700 dark:text-amber-400" data-i18n="costWarn"></p>
+
+        <div class="mt-5 flex flex-wrap items-center gap-3">
+          <button id="hashBtn" class="button button-primary" type="button"><i class="fa-solid fa-lock"></i><span data-i18n="generate"></span></button>
+          <span id="hashStatus" class="text-sm text-muted-foreground"></span>
+        </div>
+
+        <div id="hashResult" class="mt-5 hidden">
+          <div class="mb-2 flex items-center justify-between">
+            <span class="label mb-0" data-i18n="hashLabel"></span>
+            <button id="copyHash" class="button button-ghost" type="button"><i class="fa-regular fa-copy"></i><span data-i18n="copy"></span></button>
+          </div>
+          <pre id="hashOut" class="codeblock"></pre>
+          <div id="hashParts" class="mt-4"></div>
+        </div>
+      </section>
+
+      <section class="cv-card p-6">
+        <h2 class="mb-4 text-xl font-medium" data-i18n="verifyTitle"></h2>
+        <label class="label" for="verifyPassword" data-i18n="passwordLabel"></label>
+        <input id="verifyPassword" class="field" type="password" autocomplete="off" />
+        <p id="limitWarn2" class="mt-2 hidden text-sm text-amber-700 dark:text-amber-400" data-i18n="limitWarn"></p>
+
+        <label class="label mt-5" for="verifyHash" data-i18n="hashLabel"></label>
+        <input id="verifyHash" class="field mono" type="text" autocomplete="off" spellcheck="false" placeholder="$2b$10$..." />
+
+        <div class="mt-5 flex flex-wrap items-center gap-3">
+          <button id="verifyBtn" class="button button-primary" type="button"><i class="fa-solid fa-check"></i><span data-i18n="check"></span></button>
+          <div id="verifyResult"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="siteFooter"></div>
+</body>
+</html>

@@ -27,8 +27,10 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <link rel="stylesheet" href="styles.css" />
+  <script src="tailwind-config.js" defer></script>
   <script src="cv-data.js" defer></script>
   <script src="cv-data.vi.js" defer></script>
+  <script src="tools-data.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 
@@ -41,6 +43,7 @@
         <a class="button button-ghost" href="#experience" data-i18n="navExperience">Experience</a>
         <a class="button button-ghost" href="#education" data-i18n="navEducation">Education</a>
         <a class="button button-ghost" href="#courses" data-i18n="navCourses">Courses</a>
+        <a class="button button-ghost" href="#projects" data-i18n="navProjects">Side projects</a>
       </div>
       <div class="flex items-center gap-2">
         <button id="langToggle" class="button button-outline gap-1.5" type="button" aria-label="Switch language">
@@ -125,6 +128,17 @@
         <p class="mt-2 text-muted-foreground" data-i18n="coursesSub">Focused training across backend, infrastructure, and AI.</p>
       </div>
       <div id="courseGrid" class="grid gap-4 md:grid-cols-2"></div>
+    </section>
+
+    <section id="projects" class="mt-16 scroll-mt-24">
+      <div class="mb-6 flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h2 class="section-title" data-i18n="navProjects">Side projects</h2>
+          <p class="mt-2 text-muted-foreground" data-i18n="projectsSub">Small browser-based tools I built for AI, data and backend work.</p>
+        </div>
+        <a class="button button-outline" href="tools/index.html"><span data-i18n="allTools">All tools</span> <i class="fa-solid fa-arrow-right text-xs"></i></a>
+      </div>
+      <div id="toolGrid" class="grid gap-4 md:grid-cols-2"></div>
     </section>
   </main>
 
