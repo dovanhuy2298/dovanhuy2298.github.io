@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kafka Sizing Calculator - Do Van Huy</title>
+  <meta name="description" content="Estimate Kafka partitions, disk storage and network traffic from message rate, message size, replication factor and retention. Runs in your browser." />
+  <meta name="theme-color" content="#FAF9F5" />
+  <meta property="og:title" content="Kafka Sizing Calculator - Do Van Huy" />
+  <meta property="og:description" content="Estimate Kafka partitions, disk storage and network traffic from message rate, message size, replication factor and retention. Runs in your browser." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://dovanhuy2298.github.io/assets/image/ava.jpg" />
+  <link rel="canonical" href="https://dovanhuy2298.github.io/tools/kafka.html" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" />
+  <script>
+    try {
+      var t = localStorage.getItem('cv-theme');
+      if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+    } catch (e) {}
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script src="../tailwind-config.js" defer></script>
+  <script src="tools.js" defer></script>
+  <script src="kafka.js" defer></script>
+</head>
+
+<body class="min-h-screen font-sans antialiased">
+  <div id="siteNav"></div>
+
+  <main class="mx-auto max-w-5xl px-4 py-10">
+    <header class="mb-8">
+      <h1 class="text-4xl font-medium tracking-tight md:text-5xl" data-i18n="h1"></h1>
+      <p class="mt-3 max-w-2xl text-lg leading-8 text-muted-foreground" data-i18n="intro"></p>
+    </header>
+    <div class="grid gap-6 md:grid-cols-2">
+      <section class="cv-card p-6">
+        <h2 class="mb-4 text-xl font-medium" data-i18n="inputs"></h2>
+        <div class="grid gap-4">
+          <div>
+          <label class="label" for="msgs" data-i18n="msgsL"></label>
+          <input id="msgs" class="field" type="number" min="0" step="any" value="50000" data-calc />
+        </div>
+          <div>
+          <label class="label" for="sizeKb" data-i18n="sizeL"></label>
+          <input id="sizeKb" class="field" type="number" min="0" step="any" value="1" data-calc />
+        </div>
+          <div>
+          <label class="label" for="comp" data-i18n="compL"></label>
+          <input id="comp" class="field" type="number" min="0" step="any" value="1" data-calc />
+          <p class="mt-1 text-xs text-muted-foreground" data-i18n="compHint"></p>
+        </div>
+          <div>
+          <label class="label" for="retention" data-i18n="retL"></label>
+          <input id="retention" class="field" type="number" min="0" step="any" value="7" data-calc />
+        </div>
+        </div>
+      </section>
+      <section class="cv-card p-6">
+        <h2 class="mb-4 text-xl font-medium" data-i18n="cluster"></h2>
+        <div class="grid items-end gap-4 sm:grid-cols-2">
+          <div>
+          <label class="label" for="brokers" data-i18n="brokersL"></label>
+          <input id="brokers" class="field" type="number" min="0" step="1" value="3" data-calc />
+        </div>
+          <div>
+          <label class="label" for="rf" data-i18n="rfL"></label>
+          <input id="rf" class="field" type="number" min="0" step="1" value="3" data-calc />
+        </div>
+          <div>
+          <label class="label" for="groups" data-i18n="groupsL"></label>
+          <input id="groups" class="field" type="number" min="0" step="1" value="1" data-calc />
+        </div>
+          <div>
+          <label class="label" for="headroom" data-i18n="headL"></label>
+          <input id="headroom" class="field" type="number" min="0" step="any" value="30" data-calc />
+        </div>
+          <div>
+          <label class="label" for="prodPart" data-i18n="prodL"></label>
+          <input id="prodPart" class="field" type="number" min="0" step="any" value="10" data-calc />
+        </div>
+          <div>
+          <label class="label" for="consPart" data-i18n="consL"></label>
+          <input id="consPart" class="field" type="number" min="0" step="any" value="20" data-calc />
+        </div>
+        </div>
+        <p id="rfWarn" class="mt-3 hidden text-sm text-amber-700 dark:text-amber-400" data-i18n="rfWarn"></p>
+      </section>
+    </div>
+
+    <h2 class="mb-4 mt-10 text-2xl font-medium" data-i18n="results"></h2>
+    <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+      <div class="stat"><div class="stat-value"><span id="rRaw">0</span> <span class="text-base">MB/s</span></div><div class="stat-label" data-i18n="rawL"></div></div>
+      <div class="stat"><div class="stat-value"><span id="rWire">0</span> <span class="text-base">MB/s</span></div><div class="stat-label" data-i18n="wireL"></div></div>
+      <div class="stat"><div id="rPartitions" class="stat-value">0</div><div class="stat-label" data-i18n="partitionsL"></div></div>
+    </div>
+    <p id="rPartitionsNote" class="mt-3 text-sm text-muted-foreground"></p>
+
+    <div class="mt-6 grid gap-6 md:grid-cols-2">
+      <section class="cv-card p-6">
+        <h3 class="mb-3 text-xl font-medium" data-i18n="storage"></h3>
+        <table class="w-full text-left text-sm"><tbody>
+          <tr class="border-t border-border"><td class="py-2 pr-4 text-muted-foreground" data-i18n="storageL"></td><td id="rStorage" class="py-2 mono font-medium"></td></tr>
+          <tr class="border-t border-border"><td class="py-2 pr-4 text-muted-foreground" data-i18n="storageHeadL"></td><td id="rStorageHead" class="py-2 mono font-medium"></td></tr>
+          <tr class="border-t border-border"><td class="py-2 pr-4 text-muted-foreground" data-i18n="storagePerL"></td><td id="rStoragePer" class="py-2 mono font-medium"></td></tr>
+        </tbody></table>
+      </section>
+      <section class="cv-card p-6">
+        <h3 class="mb-3 text-xl font-medium" data-i18n="network"></h3>
+        <table class="w-full text-left text-sm"><tbody>
+          <tr class="border-t border-border"><td class="py-2 pr-4 text-muted-foreground" data-i18n="inL"></td><td id="rIn" class="py-2 mono font-medium"></td></tr>
+          <tr class="border-t border-border"><td class="py-2 pr-4 text-muted-foreground" data-i18n="replL"></td><td id="rRepl" class="py-2 mono font-medium"></td></tr>
+          <tr class="border-t border-border"><td class="py-2 pr-4 text-muted-foreground" data-i18n="outL"></td><td id="rOut" class="py-2 mono font-medium"></td></tr>
+          <tr class="border-t border-border"><td class="py-2 pr-4 text-muted-foreground" data-i18n="brokerInL"></td><td id="rBrokerIn" class="py-2 mono font-medium"></td></tr>
+          <tr class="border-t border-border"><td class="py-2 pr-4 text-muted-foreground" data-i18n="brokerOutL"></td><td id="rBrokerOut" class="py-2 mono font-medium"></td></tr>
+        </tbody></table>
+      </section>
+    </div>
+
+    <details class="cv-card mt-6 p-6">
+      <summary class="cursor-pointer text-lg font-medium" data-i18n="formulas"></summary>
+      <ul class="bullets mt-4">
+        <li data-i18n="f1"></li><li data-i18n="f2"></li><li data-i18n="f3"></li><li data-i18n="f4"></li>
+      </ul>
+    </details>
+    <p class="mt-6 text-sm text-muted-foreground" data-i18n="disclaimer"></p>
+  </main>
+
+  <div id="siteFooter"></div>
+</body>
+</html>

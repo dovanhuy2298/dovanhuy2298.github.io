@@ -19,6 +19,12 @@ This writes `DoVanHuy-CV.docx/.pdf` (English) and `DoVanHuy-CV-vi.docx/.pdf` (Vi
 (2-page CVs; the PDF needs Edge or Chrome installed, or set `CHROME_PATH`).
 Commit the generated files so the Download CV button works on GitHub Pages.
 
+## Tools
+
+Small browser-based tools live in `tools/` (LLM token counter and RAG chunk preview, Kafka sizing
+calculator, JWT decoder, bcrypt hash/verify). They are static pages that run entirely in the browser.
+The catalogue shown on the CV page and on `tools/index.html` is `tools-data.js`.
+
 ## Visit Website
 
 [https://dovanhuy2298.github.io](https://dovanhuy2298.github.io)

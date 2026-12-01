@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LLM Token Counter & RAG Chunk Preview - Do Van Huy</title>
+  <meta name="description" content="Count tokens for GPT-style tokenizers and preview how your text is split into overlapping chunks for RAG. Runs in your browser; nothing is uploaded." />
+  <meta name="theme-color" content="#FAF9F5" />
+  <meta property="og:title" content="LLM Token Counter & RAG Chunk Preview - Do Van Huy" />
+  <meta property="og:description" content="Count tokens for GPT-style tokenizers and preview how your text is split into overlapping chunks for RAG. Runs in your browser; nothing is uploaded." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://dovanhuy2298.github.io/assets/image/ava.jpg" />
+  <link rel="canonical" href="https://dovanhuy2298.github.io/tools/rag.html" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" />
+  <script>
+    try {
+      var t = localStorage.getItem('cv-theme');
+      if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+    } catch (e) {}
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script src="../tailwind-config.js" defer></script>
+  <script src="tools.js" defer></script>
+  <script src="rag.js" defer></script>
+</head>
+
+<body class="min-h-screen font-sans antialiased">
+  <div id="siteNav"></div>
+
+  <main class="mx-auto max-w-5xl px-4 py-10">
+    <header class="mb-8">
+      <h1 class="text-4xl font-medium tracking-tight md:text-5xl" data-i18n="h1"></h1>
+      <p class="mt-3 max-w-2xl text-lg leading-8 text-muted-foreground" data-i18n="intro"></p>
+    </header>
+    <section class="cv-card p-6">
+      <div class="mb-2 flex items-center justify-between">
+        <label class="label mb-0" for="text" data-i18n="textLabel"></label>
+        <button id="sampleBtn" class="button button-ghost" type="button"><i class="fa-solid fa-wand-magic-sparkles"></i><span data-i18n="sample"></span></button>
+      </div>
+      <textarea id="text" class="field" rows="8" spellcheck="false" data-i18n-placeholder="textPh"></textarea>
+
+      <div class="mt-4 grid gap-4 sm:grid-cols-2">
+        <div>
+          <label class="label" for="encoding" data-i18n="encLabel"></label>
+          <select id="encoding" class="field">
+            <option value="cl100k_base" data-i18n="encCl"></option>
+            <option value="o200k_base" data-i18n="encO"></option>
+          </select>
+        </div>
+        <div>
+          <label class="label" for="price" data-i18n="priceLabel"></label>
+          <input id="price" class="field" type="number" min="0" step="any" placeholder="2.50" />
+        </div>
+      </div>
+      <p id="libStatus" class="mt-3 text-sm text-muted-foreground"></p>
+    </section>
+
+    <div class="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
+      <div class="stat"><div id="sTokens" class="stat-value">0</div><div class="stat-label" data-i18n="sTokensL"></div></div>
+      <div class="stat"><div id="sChars" class="stat-value">0</div><div class="stat-label" data-i18n="sCharsL"></div></div>
+      <div class="stat"><div id="sWords" class="stat-value">0</div><div class="stat-label" data-i18n="sWordsL"></div></div>
+      <div class="stat"><div id="sRatio" class="stat-value">0</div><div class="stat-label" data-i18n="sRatioL"></div></div>
+    </div>
+    <p class="mt-3 text-sm text-muted-foreground"><span data-i18n="costLabel"></span>: <span id="costOut" class="mono font-semibold text-foreground">-</span></p>
+
+    <section class="cv-card mt-6 p-6">
+      <h2 class="mb-4 text-xl font-medium" data-i18n="chunkTitle"></h2>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div>
+          <label class="label" for="size" data-i18n="sizeLabel"></label>
+          <input id="size" class="field" type="number" min="1" value="64" />
+        </div>
+        <div>
+          <label class="label" for="overlap" data-i18n="overlapLabel"></label>
+          <input id="overlap" class="field" type="number" min="0" value="12" />
+        </div>
+      </div>
+      <p id="overlapWarn" class="mt-2 hidden text-sm text-amber-700 dark:text-amber-400" data-i18n="overlapWarn"></p>
+
+      <div class="mb-4 mt-5 flex flex-wrap items-center justify-between gap-3">
+        <p id="chunkSummary" class="text-sm text-muted-foreground"></p>
+        <button id="copyChunks" class="button button-outline" type="button"><i class="fa-regular fa-copy"></i><span data-i18n="copyChunks"></span></button>
+      </div>
+      <div id="chunks" class="grid gap-3"></div>
+    </section>
+
+    <p class="mt-6 text-sm text-muted-foreground" data-i18n="note"></p>
+  </main>
+
+  <div id="siteFooter"></div>
+</body>
+</html>
