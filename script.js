@@ -34,340 +34,169 @@ tailwind.config = {
         md: 'calc(var(--radius) - 2px)',
         sm: 'calc(var(--radius) - 4px)'
       },
-      boxShadow: {
-        soft: '0 20px 60px -35px rgba(15, 23, 42, 0.35)'
+      fontFamily: {
+        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        serif: ['Newsreader', 'ui-serif', 'Georgia', 'serif']
       }
     }
   }
 };
 
-const skills = [
-  {
-    name: 'Coding Skills',
-    icon: 'fa-solid fa-code',
-    level: 'Backend, frontend, data, and AI engineering',
-    items: [
-      { name: 'Java / Spring Boot', icon: 'spring', level: 'Expert', stars: 5 },
-      { name: 'Angular', icon: 'angular', level: 'Advanced', stars: 4 },
-      { name: 'NestJS', icon: 'nestjs', level: 'Advanced', stars: 4 },
-      { name: 'Python', icon: 'python', level: 'Advanced', stars: 4 },
-      { name: 'HTML / CSS', icon: 'html,css', level: 'Expert', stars: 5 },
-      { name: 'SQL', faIcon: 'fa-solid fa-database', level: 'Advanced', stars: 4 },
-      { name: 'Prompt / Skills Engineering', faIcon: 'fa-solid fa-wand-magic-sparkles', level: 'Expert', stars: 5 },
-      { name: 'Vibe Coding Agent', faIcon: 'fa-solid fa-robot', level: 'Expert', stars: 5 }
-    ]
+// ---------------------------------------------------------------- i18n
+const UI = {
+  en: {
+    navSkills: 'Skills', navExperience: 'Experience', navEducation: 'Education', navCourses: 'Courses',
+    download: 'Download CV', status: 'Open to new opportunities',
+    skillsSub: 'Core technologies and practical proficiency.',
+    experienceSub: 'Selected work history and key project contributions.',
+    coursesSub: 'Focused training across backend, infrastructure, and AI.',
+    familiar: 'Familiar', present: 'Present',
+    footer: '© 2026 Do Van Huy. All rights reserved.',
+    themeAria: 'Toggle dark mode', downloadAria: 'Download CV', langAria: 'Switch language',
+    pageTitle: 'Do Van Huy - Fullstack & AI Engineer',
+    pageDesc: 'Do Van Huy - Fullstack & AI Engineer. Java, Angular, data pipelines, LLM/RAG. Open to new opportunities.'
   },
-  {
-    name: 'DevOps Skills',
-    icon: 'fa-solid fa-server',
-    level: 'Deployment, CI/CD, cloud, and container platforms',
-    items: [
-      { name: 'Docker', icon: 'docker', level: 'Advanced', stars: 4 },
-      { name: 'Kubernetes', icon: 'kubernetes', level: 'Intermediate', stars: 3 },
-      { name: 'GitLab CI/CD', icon: 'gitlab', level: 'Advanced', stars: 4 },
-      { name: 'AWS', icon: 'aws', level: 'Intermediate', stars: 3 },
-      { name: 'Linux Terminal', icon: 'linux', level: 'Advanced', stars: 4 },
-      { name: 'Monitoring', faIcon: 'fa-solid fa-chart-line', level: 'Intermediate', stars: 3 }
-    ]
-  },
-  {
-    name: 'Other Professional Skills',
-    icon: 'fa-solid fa-people-arrows',
-    level: 'Project collaboration, leadership, and delivery',
-    items: [
-      { name: 'Technical leadership', faIcon: 'fa-solid fa-people-group', level: 'Advanced', stars: 4 },
-      { name: 'Problem solving', faIcon: 'fa-solid fa-lightbulb', level: 'Advanced', stars: 4 },
-      { name: 'System design', faIcon: 'fa-solid fa-diagram-project', level: 'Advanced', stars: 4 },
-      { name: 'Documentation', faIcon: 'fa-regular fa-file-lines', level: 'Advanced', stars: 4 },
-      { name: 'Mentoring', faIcon: 'fa-solid fa-chalkboard-user', level: 'Intermediate', stars: 3 },
-      { name: 'Team collaboration', faIcon: 'fa-regular fa-handshake', level: 'Advanced', stars: 4 },
-      { name: 'Requirement analysis', faIcon: 'fa-solid fa-list-check', level: 'Advanced', stars: 4 },
-      { name: 'Agile workflow', faIcon: 'fa-solid fa-rotate', level: 'Advanced', stars: 4 }
-    ]
+  vi: {
+    navSkills: 'Kỹ năng', navExperience: 'Kinh nghiệm', navEducation: 'Học vấn', navCourses: 'Khóa học',
+    download: 'Tải CV', status: 'Sẵn sàng đón nhận cơ hội mới',
+    skillsSub: 'Các công nghệ cốt lõi và mức độ thành thạo thực tế.',
+    experienceSub: 'Quá trình làm việc và các đóng góp chính trong dự án.',
+    coursesSub: 'Đào tạo chuyên sâu về backend, hạ tầng và AI.',
+    familiar: 'Quen thuộc', present: 'Hiện tại',
+    footer: '© 2026 Do Van Huy. Bảo lưu mọi quyền.',
+    themeAria: 'Bật/tắt chế độ tối', downloadAria: 'Tải CV', langAria: 'Đổi ngôn ngữ',
+    pageTitle: 'Do Van Huy - Fullstack & AI Engineer',
+    pageDesc: 'Do Van Huy - Fullstack & AI Engineer. Java, Angular, data pipeline, LLM/RAG. Đang sẵn sàng đón nhận cơ hội mới.'
   }
-];
+};
 
-const experiences = [
-  {
-    company: 'DFT Vietnam JSC',
-    role: 'Fullstack Developer / AI Engineer',
-    date: '02/2026 - Present',
-    project: 'Intelligent Document Management System',
-    highlights: [
-      'Developed a full-featured DMS platform covering user, role, department, and document management workflows.',
-      'Integrated RAG pipelines to process uploaded documents through OCR, embedding generation, and knowledge-base indexing.',
-      'Built LLM-powered chatbot capabilities for document search, summarization, comparison, and contextual question answering.',
-      'Implemented multilingual translation features backed by domain-specific dictionaries to improve access to foreign-language documents.',
-      'Designed supporting backend services for authentication, object storage, vector retrieval, graph-based knowledge representation, caching, and relational data management.'
-    ],
-    stack: ['Next.js', 'NestJS', 'MinIO', 'Python', 'Redis', 'PostgreSQL', 'Qdrant', 'Neo4j', 'Keycloak']
-  },
-  {
-    company: 'DFT Vietnam JSC',
-    role: 'Data Engineer / Flink ETL & Kubernetes Deployment Engineer',
-    date: '08/2025 - 02/2026',
-    project: '4G Datacollect for Telecommunications Enterprise',
-    highlights: [
-      'Designed and configured Kafka-based ingestion pipelines to collect hundreds of millions of real-time 4G protocol events.',
-      'Developed Java 21 Flink ETL jobs to correlate fragmented protocol events into complete 4G communication flows.',
-      'Calculated telecom KPIs from reconstructed flows, including setup time, drop rate, success rate, and failure rate across time and base-station area dimensions.',
-      'Designed ClickHouse tables and ingestion patterns for high-volume real-time analytical storage.',
-      'Owned end-to-end Kubernetes deployment for the full data collection and processing platform.'
-    ],
-    stack: ['Kafka', 'Apache Flink', 'Java 21', 'ClickHouse', 'PostgreSQL', 'Redis', 'Kubernetes']
-  },
-  {
-    company: 'DFT Vietnam JSC',
-    role: 'Senior Java Developer / AI Engineer',
-    date: '03/2025 - 08/2025',
-    project: 'Advanced KPI Analytics Chatbot 2.0',
-    highlights: [
-      'Implemented RAG architecture with open-source LLAMA model integration.',
-      'Developed custom telecom KPI knowledge base and retrieval workflows.',
-      'Integrated MCP for accurate real-time data retrieval and API orchestration.',
-      'Improved context handling, response relevance, caching, and monitoring.'
-    ],
-    stack: ['LLAMA', 'LangChain', 'Vector DB', 'FastAPI', 'MCP', 'Redis']
-  },
-  {
-    company: 'DFT Vietnam JSC',
-    role: 'Senior Java Developer / DevOps & AI Engineer',
-    date: '04/2024 - 03/2025',
-    project: 'Kizukai - Enterprise AI Analytics Platform',
-    highlights: [
-      'Architected and deployed scalable AWS infrastructure.',
-      'Implemented CI/CD pipelines for microservices deployment.',
-      'Developed MetaGPT module for automated Spark ETL code generation.',
-      'Built API endpoints and real-time data processing pipelines for AI services.'
-    ],
-    stack: ['AWS', 'Docker', 'Kubernetes', 'OpenAI API', 'Apache Spark', 'Python', 'FastAPI']
-  },
-  {
-    company: 'DFT Vietnam JSC',
-    role: 'Middle Level Java Developer / Data Engineer',
-    date: '01/2024 - 03/2024',
-    project: 'Customer Churn Prediction System',
-    highlights: [
-      'Designed automated ETL pipelines using Apache Airflow.',
-      'Built data transformation, cleaning, and AWS S3 storage workflows.',
-      'Developed predictive models, feature engineering, training, and evaluation pipeline.'
-    ],
-    stack: ['Python', 'Apache Airflow', 'AWS S3', 'Scikit-learn', 'Pandas', 'Docker']
-  },
-  {
-    company: 'DFT Vietnam JSC',
-    role: 'Middle Level Java Developer / AI Engineer',
-    date: '10/2023 - 12/2023',
-    project: 'KPI Analytics Chatbot',
-    highlights: [
-      'Built custom NLU pipeline using RASA framework.',
-      'Implemented fast KPI retrieval and analysis for telecom metrics.',
-      'Integrated chatbot with business intelligence systems.'
-    ],
-    stack: ['RASA', 'Python', 'PostgreSQL', 'FastAPI', 'Docker']
-  },
-  {
-    company: 'DFT Vietnam JSC',
-    role: 'Middle Level Java Developer',
-    date: '01/2023 - 05/2023',
-    project: 'IoT Platform for Agriculture 2.0',
-    highlights: [
-      'Led platform upgrade with Angular Material UI/UX improvements.',
-      'Implemented interactive maps, reporting dashboards, and alert system.',
-      'Optimized database queries, caching, and real-time data synchronization.'
-    ],
-    stack: ['ThingsBoard', 'Spring Boot', 'PostgreSQL', 'Angular', 'Leaflet Maps']
-  },
-  {
-    company: 'DFT Vietnam JSC',
-    role: 'Junior Java Developer',
-    date: '10/2021 - 12/2022',
-    project: 'Cloud Camera Platform',
-    highlights: [
-      'Developed multi-vendor camera integration using ThingsBoard and Spring Boot.',
-      'Implemented real-time video streaming with Ant Media Server and WebSocket.',
-      'Integrated computer vision features such as face detection, motion alerts, and object tracking.'
-    ],
-    stack: ['ThingsBoard', 'Spring Boot', 'PostgreSQL', 'Ant Media Server', 'OpenCV']
-  },
-  {
-    company: 'DFT Vietnam JSC',
-    role: 'Junior Java Developer',
-    date: '01/2021 - 10/2021',
-    project: 'IoT Platform for Aquaculture',
-    highlights: [
-      'Built scalable IoT monitoring platform using ThingsBoard and Spring Boot.',
-      'Developed real-time monitoring UI with Angular and WebSocket.',
-      'Integrated IoT sensors and PostgreSQL time-series analytics.'
-    ],
-    stack: ['ThingsBoard', 'Spring Boot', 'Angular', 'WebSocket', 'PostgreSQL']
-  },
-  {
-    company: 'DFT Vietnam JSC',
-    role: 'Fresher Java Developer',
-    date: '11/2019 - 06/2020',
-    project: 'Payment Gateway, Fraud Detection, Internal HR System',
-    highlights: [
-      'Handled high-volume Google Play payment gateway transactions.',
-      'Built real-time fraud detection workflow with Node.js and MongoDB.',
-      'Developed internal HR system with Spring Boot, Angular, and MariaDB.'
-    ],
-    stack: ['Spring Boot', 'Angular', 'Node.js', 'MongoDB', 'MariaDB']
-  },
-  {
-    company: 'DFT Vietnam JSC',
-    role: 'Java Research Intern',
-    date: '09/2019 - 10/2019',
-    project: 'Internal Research Web Applications',
-    highlights: [
-      'Built web applications with Spring MVC and Node.js.',
-      'Implemented RESTful APIs and MongoDB-backed real-time processing.'
-    ],
-    stack: ['Spring MVC', 'Node.js', 'MongoDB', 'REST API']
-  }
-];
+let lang = 'en';
+let view = { profile, skills, experiences, courses };
+const ui = key => UI[lang][key];
 
-const courses = [
-  {
-    icon: 'fa-brands fa-java',
-    title: 'Spring Boot Masterclass',
-    platform: 'Udemy',
-    items: ['Advanced Spring Boot concepts', 'Microservices architecture', 'Security, testing, and performance optimization']
-  },
-  {
-    icon: 'fa-solid fa-dharmachakra',
-    title: 'Kubernetes for Developers',
-    platform: 'Udemy',
-    items: ['Container orchestration', 'Kubernetes architecture', 'CI/CD pipeline integration']
-  },
-  {
-    icon: 'fa-solid fa-robot',
-    title: 'Computer Vision and AI',
-    platform: 'Udemy',
-    items: ['Image processing', 'Deep learning for computer vision', 'Real-world AI applications']
-  },
-  {
-    icon: 'fa-solid fa-brain',
-    title: 'Large Language Models',
-    platform: 'Udemy',
-    items: ['Foundation models', 'Prompt engineering and fine-tuning', 'LLM integration in applications']
-  }
-];
-
-function getLevelClass(level) {
-  return level.toLowerCase().replace(/\s+/g, '-');
+function renderProfile() {
+  document.getElementById('heroTagline').textContent = view.profile.tagline;
+  document.getElementById('heroSummary').textContent = view.profile.summary;
+  document.getElementById('heroLocation').textContent = view.profile.location;
+  document.getElementById('companyLine').textContent = `${view.profile.company} · 2019 – ${ui('present')}`;
 }
 
-function renderSkillIcon(item) {
-  if (item.icon) {
-    return `<img src="https://skillicons.dev/icons?i=${item.icon}" alt="${item.name}" class="h-7 w-7" loading="lazy" />`;
-  }
+function renderEducation() {
+  const edu = view.profile.education;
+  document.getElementById('educationCard').innerHTML = `
+    <div class="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+      <div>
+        <h3 class="text-xl font-medium">${edu.school}</h3>
+        <p class="mt-1 text-primary">${edu.degree}</p>
+      </div>
+      <span class="badge">${edu.date}</span>
+    </div>
+    <ul class="bullets mt-5">${edu.points.map(point => `<li>${point}</li>`).join('')}</ul>
+  `;
+}
 
-  return `<i class="${item.faIcon}"></i>`;
+function applyLanguage() {
+  view = lang === 'vi' ? localizeData({ profile, skills, experiences, courses }, vi) : { profile, skills, experiences, courses };
+
+  document.documentElement.lang = lang;
+  document.title = ui('pageTitle');
+  document.querySelector('meta[name="description"]').setAttribute('content', ui('pageDesc'));
+  document.querySelector('meta[property="og:description"]').setAttribute('content', ui('pageDesc'));
+
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = ui(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', ui(el.dataset.i18nAria)));
+  document.querySelectorAll('[data-lang-opt]').forEach(el => el.classList.toggle('is-active', el.dataset.langOpt === lang));
+  document.getElementById('langToggle').setAttribute('aria-label', ui('langAria'));
+
+  renderProfile();
+  renderEducation();
+  renderSkills();
+  renderExperiences(true);
+  renderCourses();
+}
+
+function setupLanguage() {
+  let saved = null;
+  try { saved = localStorage.getItem('cv-lang'); } catch (e) {}
+  lang = saved === 'vi' || saved === 'en' ? saved : (navigator.language || '').toLowerCase().startsWith('vi') ? 'vi' : 'en';
+
+  document.getElementById('langToggle').addEventListener('click', () => {
+    lang = lang === 'en' ? 'vi' : 'en';
+    try { localStorage.setItem('cv-lang', lang); } catch (e) {}
+    applyLanguage();
+  });
 }
 
 function renderSkills() {
   const grid = document.getElementById('skillsGrid');
-  grid.innerHTML = `
-    <div class="col-span-full">
-      <div class="mb-4 grid gap-2 rounded-xl border border-border bg-muted/40 p-2 md:grid-cols-3" role="tablist" aria-label="Skill categories">
-        ${skills.map((skill, index) => `
-          <button class="skill-tab ${index === 0 ? 'is-active' : ''}" type="button" role="tab" aria-selected="${index === 0}" data-skill-tab="${index}">
-            <i class="${skill.icon}"></i>
-            <span>${skill.name}</span>
-          </button>
-        `).join('')}
-      </div>
-
-      ${skills.map((skill, index) => `
-        <article class="skill-panel cv-card p-6 ${index === 0 ? '' : 'hidden'}" data-skill-panel="${index}">
-          <p class="mb-5 max-w-2xl text-sm leading-6 text-muted-foreground">${skill.level}</p>
-          <div class="grid gap-3 md:grid-cols-2">
-            ${skill.items.map(item => `
-              <div class="skill-item rounded-xl border border-border bg-muted/40 p-3">
-                <div class="flex items-start gap-3">
-                  <div class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl border border-border bg-background text-lg text-primary">
-                    ${renderSkillIcon(item)}
-                  </div>
-                  <div class="min-w-0 flex-1">
-                    <div class="flex items-center justify-between gap-3">
-                      <span class="text-sm font-semibold">${item.name}</span>
-                      <span class="level-pill level-${getLevelClass(item.level)}">${item.level}</span>
-                    </div>
-                    <div class="mt-3 h-1.5 overflow-hidden rounded-full bg-border/70" aria-hidden="true">
-                      <div class="skill-meter level-${getLevelClass(item.level)}" style="width: ${item.stars * 20}%"></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            `).join('')}
-          </div>
-        </article>
-      `).join('')}
-    </div>
-  `;
-
-  grid.querySelectorAll('[data-skill-tab]').forEach(tab => {
-    tab.addEventListener('click', () => {
-      const selectedIndex = tab.dataset.skillTab;
-
-      grid.querySelectorAll('[data-skill-tab]').forEach(item => {
-        const isActive = item.dataset.skillTab === selectedIndex;
-        item.classList.toggle('is-active', isActive);
-        item.setAttribute('aria-selected', String(isActive));
-      });
-
-      grid.querySelectorAll('[data-skill-panel]').forEach(panel => {
-        panel.classList.toggle('hidden', panel.dataset.skillPanel !== selectedIndex);
-      });
-    });
-  });
+  grid.innerHTML = view.skills.map(skill => {
+    const core = skill.items.filter(item => item.stars >= 4);
+    const familiar = skill.items.filter(item => item.stars < 4);
+    const glyph = item => skill.plain ? '' : item.si
+      ? `<span class="si" style="--icon:url(assets/icons/${item.si}.svg)" aria-hidden="true"></span>`
+      : item.faIcon ? `<i class="${item.faIcon} chip-fa" aria-hidden="true"></i>` : '';
+    const chips = (list, cls) => list.map(item => `<span class="chip ${cls}">${glyph(item)}${item.name}</span>`).join('');
+    return `
+      <article class="cv-card p-6">
+        <div class="flex items-center gap-3">
+          <i class="${skill.icon} text-primary"></i>
+          <h3 class="text-xl font-medium">${skill.name}</h3>
+        </div>
+        <p class="mt-2 text-sm text-muted-foreground">${skill.level}</p>
+        <div class="mt-5 flex flex-wrap gap-2">${chips(core, 'chip-core')}</div>
+        ${familiar.length ? `
+          <p class="mb-2 mt-5 text-xs font-medium uppercase tracking-wider text-muted-foreground">${ui('familiar')}</p>
+          <div class="flex flex-wrap gap-2">${chips(familiar, 'chip-familiar')}</div>` : ''}
+      </article>
+    `;
+  }).join('');
 }
 
-function renderExperiences() {
+const OPEN_EXPERIENCES = 4;
+
+function renderExperiences(keepState = false) {
   const list = document.getElementById('experienceList');
-  list.innerHTML = experiences.map((exp, index) => `
-    <article class="timeline-item relative flex gap-5">
-      <div class="timeline-rail relative hidden sm:flex">
-        <div class="timeline-dot mt-7">
-          <span>${String(index + 1).padStart(2, '0')}</span>
+  // Keep what the visitor expanded or collapsed when the language is switched.
+  const prev = keepState && list.children.length ? Array.from(list.querySelectorAll('details'), item => item.open) : null;
+  list.innerHTML = view.experiences.map((exp, index) => `
+    <details class="exp-item"${(prev ? prev[index] : index < OPEN_EXPERIENCES) ? ' open' : ''}>
+      <summary class="exp-summary cv-card">
+        <div class="min-w-0">
+          <h3 class="text-lg font-medium leading-snug">${exp.project}</h3>
+          <p class="mt-0.5 text-sm text-primary">${exp.role}</p>
         </div>
-        <div class="timeline-line"></div>
-      </div>
-      <div class="cv-card timeline-card w-full p-6">
-        <div class="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
-          <div>
-            <h3 class="text-xl font-bold">${exp.project}</h3>
-            <p class="mt-1 font-medium text-primary">${exp.role}</p>
-            <p class="mt-1 text-sm text-muted-foreground">${exp.company}</p>
-          </div>
-          <span class="badge w-fit"><i class="fa-regular fa-calendar"></i>${exp.date}</span>
+        <div class="flex items-center gap-3">
+          <span class="badge hidden sm:inline-flex">${exp.date}</span>
+          <i class="fa-solid fa-chevron-down exp-chevron text-xs"></i>
         </div>
-        <ul class="mt-5 list-inside list-disc space-y-2 text-muted-foreground">
+      </summary>
+      <div class="exp-body cv-card -mt-px rounded-t-none border-t-0 pt-4">
+        <p class="mb-3 text-sm text-muted-foreground sm:hidden">${exp.date}</p>
+        <ul class="bullets">
           ${exp.highlights.map(item => `<li>${item}</li>`).join('')}
         </ul>
-        <div class="mt-5 flex flex-wrap gap-2">
+        <div class="mt-4 flex flex-wrap gap-2">
           ${exp.stack.map(tag => `<span class="badge">${tag}</span>`).join('')}
         </div>
       </div>
-    </article>
+    </details>
   `).join('');
 }
 
 function renderCourses() {
   const grid = document.getElementById('courseGrid');
-  grid.innerHTML = courses.map(course => `
+  grid.innerHTML = view.courses.map(course => `
     <article class="cv-card p-6">
-      <div class="flex gap-4">
-        <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-xl text-primary">
+      <div class="flex items-center gap-4">
+        <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
           <i class="${course.icon}"></i>
         </div>
         <div>
-          <h3 class="text-lg font-bold">${course.title}</h3>
-          <p class="mt-1 text-sm font-medium text-primary">${course.platform}</p>
+          <h3 class="text-lg font-medium leading-tight">${course.title}</h3>
+          <p class="text-sm text-muted-foreground">${course.platform}</p>
         </div>
       </div>
-      <ul class="mt-5 list-inside list-disc space-y-2 text-muted-foreground">
+      <ul class="bullets mt-4">
         ${course.items.map(item => `<li>${item}</li>`).join('')}
       </ul>
     </article>
@@ -393,15 +222,28 @@ function setupTheme() {
   });
 }
 
-function setupPrintButton() {
-  const button = document.getElementById('printButton');
-  button.addEventListener('click', () => window.print());
+function setupDownloadMenu() {
+  const menu = document.querySelector('.dl-menu');
+  document.addEventListener('click', event => {
+    if (!menu.contains(event.target)) menu.removeAttribute('open');
+  });
+  menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => menu.removeAttribute('open')));
 }
 
+// Keep Ctrl+P usable: expand every experience for print, then restore the on-screen state.
+let openState = [];
+window.addEventListener('beforeprint', () => {
+  const items = document.querySelectorAll('#experienceList details');
+  openState = Array.from(items, item => item.open);
+  items.forEach(item => { item.open = true; });
+});
+window.addEventListener('afterprint', () => {
+  document.querySelectorAll('#experienceList details').forEach((item, i) => { item.open = openState[i]; });
+});
+
 document.addEventListener('DOMContentLoaded', () => {
-  renderSkills();
-  renderExperiences();
-  renderCourses();
+  setupLanguage();
+  applyLanguage();
   setupTheme();
-  setupPrintButton();
+  setupDownloadMenu();
 });

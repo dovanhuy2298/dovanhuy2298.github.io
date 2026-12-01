@@ -3,171 +3,142 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Professional CV of Do Van Huy - Fullstack Developer & Technical Leader with expertise in Java, Angular, DevOps, and AI" />
-  <meta name="keywords" content="CV, resume, developer, java, angular, AI, fullstack, devops" />
+  <meta name="description" content="Do Van Huy - Fullstack & AI Engineer. Java, Angular, data pipelines, LLM/RAG. Open to new opportunities." />
+  <meta name="keywords" content="CV, resume, developer, java, angular, AI, LLM, RAG, fullstack, devops" />
+  <meta name="theme-color" content="#FAF9F5" />
 
-  <meta property="og:title" content="Do Van Huy - Professional CV" />
-  <meta property="og:description" content="Fullstack Developer & Technical Leader with expertise in Java, Angular, DevOps, and AI" />
+  <meta property="og:title" content="Do Van Huy - Fullstack & AI Engineer" />
+  <meta property="og:description" content="Fullstack & AI Engineer. Java, Angular, data pipelines, LLM/RAG. Open to new opportunities." />
   <meta property="og:image" content="assets/image/ava.jpg" />
   <meta property="og:type" content="website" />
 
-  <title>Do Van Huy - Professional CV</title>
+  <title>Do Van Huy - Fullstack & AI Engineer</title>
   <link rel="preload" href="assets/image/ava.jpg" as="image" />
 
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" />
+  <script>
+    try {
+      var t = localStorage.getItem('cv-theme');
+      if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+    } catch (e) {}
+  </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <link rel="stylesheet" href="styles.css" />
+  <script src="cv-data.js" defer></script>
+  <script src="cv-data.vi.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 
 <body class="min-h-screen font-sans antialiased">
-  <div class="fixed inset-0 -z-10 bg-[radial-gradient(circle_at_top_left,rgba(37,99,235,0.12),transparent_35%),radial-gradient(circle_at_top_right,rgba(14,165,233,0.10),transparent_30%)]"></div>
-
   <nav class="no-print sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-xl">
-    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-      <a href="#top" class="flex items-center gap-3 font-bold tracking-tight">
-        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-primary-foreground">H</span>
-        <span>Do Van Huy</span>
-      </a>
+    <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
+      <a href="#top" class="font-serif text-lg font-medium tracking-tight">Do Van Huy</a>
       <div class="hidden items-center gap-1 md:flex">
-        <a class="button button-outline" href="#skills">Skills</a>
-        <a class="button button-outline" href="#experience">Experience</a>
-        <a class="button button-outline" href="#education">Education</a>
-        <a class="button button-outline" href="#courses">Courses</a>
+        <a class="button button-ghost" href="#skills" data-i18n="navSkills">Skills</a>
+        <a class="button button-ghost" href="#experience" data-i18n="navExperience">Experience</a>
+        <a class="button button-ghost" href="#education" data-i18n="navEducation">Education</a>
+        <a class="button button-ghost" href="#courses" data-i18n="navCourses">Courses</a>
       </div>
       <div class="flex items-center gap-2">
-        <button id="themeToggle" class="button button-outline" type="button" aria-label="Toggle dark mode">
+        <button id="langToggle" class="button button-outline gap-1.5" type="button" aria-label="Switch language">
+          <span data-lang-opt="en">EN</span><span class="text-muted-foreground">/</span><span data-lang-opt="vi">VI</span>
+        </button>
+        <button id="themeToggle" class="button button-outline" type="button" aria-label="Toggle dark mode" data-i18n-aria="themeAria">
           <i class="fa-regular fa-moon"></i>
         </button>
-        <button id="printButton" class="button button-primary" type="button">
-          <i class="fa-solid fa-download"></i>
-          <span class="hidden sm:inline">Export PDF</span>
-        </button>
+        <details class="dl-menu relative">
+          <summary class="button button-primary cursor-pointer list-none" aria-label="Download CV" data-i18n-aria="downloadAria">
+            <i class="fa-solid fa-download"></i>
+            <span class="hidden sm:inline" data-i18n="download">Download CV</span>
+          </summary>
+          <div class="dl-panel absolute right-0 mt-2 w-56 rounded-lg border border-border bg-card p-1 shadow-sm">
+            <p class="px-3 pb-1 pt-2 text-xs font-medium uppercase tracking-wider text-muted-foreground">English</p>
+            <a class="button button-ghost w-full justify-start" href="assets/cv/DoVanHuy-CV.pdf" download><i class="fa-regular fa-file-pdf"></i> PDF</a>
+            <a class="button button-ghost w-full justify-start" href="assets/cv/DoVanHuy-CV.docx" download><i class="fa-regular fa-file-word"></i> Word (.docx)</a>
+            <p class="mt-1 border-t border-border px-3 pb-1 pt-3 text-xs font-medium uppercase tracking-wider text-muted-foreground">Tiếng Việt</p>
+            <a class="button button-ghost w-full justify-start" href="assets/cv/DoVanHuy-CV-vi.pdf" download><i class="fa-regular fa-file-pdf"></i> PDF</a>
+            <a class="button button-ghost w-full justify-start" href="assets/cv/DoVanHuy-CV-vi.docx" download><i class="fa-regular fa-file-word"></i> Word (.docx)</a>
+          </div>
+        </details>
       </div>
     </div>
   </nav>
 
-  <header id="top" class="relative overflow-hidden border-b border-border">
-    <div class="absolute inset-0 -z-10 bg-gradient-to-br from-primary/15 via-background to-background"></div>
-    <div class="mx-auto grid max-w-6xl gap-8 px-4 py-12 md:grid-cols-[1.35fr_.65fr] md:py-16">
-      <div class="flex flex-col justify-center">
-        <div class="mb-5 flex flex-wrap gap-2">
-          <span class="badge"><i class="fa-solid fa-code"></i> Fullstack Developer</span>
-          <span class="badge"><i class="fa-solid fa-people-group"></i> Technical Leader</span>
-          <span class="badge"><i class="fa-solid fa-brain"></i> AI Engineer</span>
-        </div>
-
-        <h1 class="max-w-3xl text-4xl font-extrabold tracking-tight sm:text-5xl md:text-6xl">
-          Do Van Huy
-        </h1>
-        <p class="mt-5 max-w-2xl text-lg leading-8 text-muted-foreground">
-          Fullstack Developer with strong Java/Spring, Angular, DevOps, and AI engineering experience. Experienced in building enterprise platforms, IoT systems, analytics products, and AI-assisted data workflows.
-        </p>
-
-        <div class="mt-8 flex flex-wrap gap-3">
-          <a class="button button-primary" href="mailto:dovanhuy2298@gmail.com">
-            <i class="fa-regular fa-envelope"></i> Contact Me
-          </a>
-          <a class="button button-outline" href="https://github.com/dovanhuy2298" target="_blank" rel="noopener noreferrer">
-            <i class="fa-brands fa-github"></i> GitHub
-          </a>
-          <a class="button button-outline" href="https://linkedin.com/in/dovanhuy2298" target="_blank" rel="noopener noreferrer">
-            <i class="fa-brands fa-linkedin"></i> LinkedIn
-          </a>
+  <header id="top" class="border-b border-border">
+    <div class="mx-auto max-w-5xl px-4 py-14 md:py-20">
+      <div class="flex flex-col gap-8 sm:flex-row sm:items-center">
+        <img src="assets/image/ava.jpg" alt="Do Van Huy avatar" class="h-28 w-28 flex-shrink-0 rounded-full border border-border object-cover" />
+        <div>
+          <p class="badge mb-4 w-fit"><span class="status-dot"></span> <span data-i18n="status">Open to new opportunities</span></p>
+          <h1 class="text-5xl font-medium tracking-tight md:text-6xl">Do Van Huy</h1>
+          <p id="heroTagline" class="mt-3 text-lg text-primary">Fullstack &amp; AI Engineer · Java, Angular, Data pipelines, LLM/RAG</p>
         </div>
       </div>
 
-      <aside class="profile-card cv-card p-6">
-        <div class="flex flex-col items-center text-center">
-          <img src="assets/image/ava.jpg" alt="Do Van Huy avatar" class="h-36 w-36 rounded-xl border border-border object-cover shadow-soft" loading="lazy" />
-          <h2 class="mt-5 text-2xl font-bold">Do Van Huy</h2>
-          <p class="mt-1 text-sm text-muted-foreground">Hanoi, Vietnam</p>
-          <div class="mt-4 flex flex-wrap justify-center gap-2">
-            <span class="mini-chip">Java</span>
-            <span class="mini-chip">Angular</span>
-            <span class="mini-chip">AI</span>
-            <span class="mini-chip">DevOps</span>
-          </div>
-        </div>
+      <p id="heroSummary" class="mt-8 max-w-2xl text-lg leading-8 text-muted-foreground">
+        Fullstack Developer with strong Java/Spring, Angular, DevOps, and AI engineering experience. Experienced in building enterprise platforms, IoT systems, analytics products, and AI-assisted data workflows.
+      </p>
 
-        <div class="mt-6 grid gap-3 text-sm">
-          <a class="flex items-center gap-3 rounded-xl border border-border p-3 hover:bg-accent" href="mailto:dovanhuy2298@gmail.com">
-            <i class="fa-regular fa-envelope text-primary"></i>
-            <span class="truncate">dovanhuy2298@gmail.com</span>
-          </a>
-          <a class="flex items-center gap-3 rounded-xl border border-border p-3 hover:bg-accent" href="tel:+84339948132">
-            <i class="fa-brands fa-whatsapp text-primary"></i>
-            <span>+84 339 948 132</span>
-          </a>
-          <div class="flex items-center gap-3 rounded-xl border border-border p-3">
-            <i class="fa-solid fa-location-dot text-primary"></i>
-            <span>Hanoi, Vietnam</span>
-          </div>
-        </div>
-      </aside>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a class="button button-primary" href="mailto:dovanhuy2298@gmail.com"><i class="fa-regular fa-envelope"></i> dovanhuy2298@gmail.com</a>
+        <a class="button button-outline" href="tel:+84339948132"><i class="fa-solid fa-phone"></i> +84 339 948 132</a>
+        <a class="button button-outline" href="https://github.com/dovanhuy2298" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> GitHub</a>
+        <a class="button button-outline" href="https://linkedin.com/in/dovanhuy2298" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+      </div>
+      <p class="mt-5 text-sm text-muted-foreground"><i class="fa-solid fa-location-dot mr-1.5"></i><span id="heroLocation">Hanoi, Vietnam</span></p>
     </div>
   </header>
 
-  <main class="mx-auto max-w-6xl px-4 py-10">
+<main class="mx-auto max-w-5xl px-4 py-12">
     <section id="skills" class="scroll-mt-24">
       <div class="mb-6 flex items-end justify-between gap-4">
         <div>
-          <h2 class="section-title">Skills</h2>
-          <p class="mt-2 text-muted-foreground">Core technologies and practical proficiency.</p>
+          <h2 class="section-title" data-i18n="navSkills">Skills</h2>
+          <p class="mt-2 text-muted-foreground" data-i18n="skillsSub">Core technologies and practical proficiency.</p>
         </div>
       </div>
-      <div id="skillsGrid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+      <div id="skillsGrid" class="grid gap-4 md:grid-cols-3"></div>
     </section>
 
-    <section id="experience" class="mt-14 scroll-mt-24">
+    <section id="experience" class="mt-16 scroll-mt-24">
       <div class="mb-6">
-        <h2 class="section-title">Experience</h2>
-        <p class="mt-2 text-muted-foreground">Selected work history and key project contributions.</p>
+        <h2 class="section-title" data-i18n="navExperience">Experience</h2>
+        <p class="mt-2 text-muted-foreground" data-i18n="experienceSub">Selected work history and key project contributions.</p>
       </div>
-      <div id="experienceList" class="space-y-6"></div>
+      <p class="mb-5 flex items-center gap-2 text-sm text-muted-foreground"><i class="fa-regular fa-building"></i> <span id="companyLine">DFT Vietnam JSC · 2019 – Present</span></p>
+      <div id="experienceList" class="exp-list"></div>
     </section>
 
-    <section id="education" class="mt-14 scroll-mt-24">
+    <section id="education" class="mt-16 scroll-mt-24">
       <div class="mb-6">
-        <h2 class="section-title">Education</h2>
+        <h2 class="section-title" data-i18n="navEducation">Education</h2>
       </div>
-      <div class="cv-card p-6">
-        <div class="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
-          <div>
-            <h3 class="text-xl font-bold">Academy of Cryptography Techniques</h3>
-            <p class="mt-1 text-primary">B.Eng. in Information Security</p>
-          </div>
-          <span class="badge">2016 - 2021</span>
-        </div>
-        <ul class="mt-5 list-inside list-disc space-y-2 text-muted-foreground">
-          <li>Completed a comprehensive curriculum in cybersecurity, cryptographic protocols, and system security.</li>
-          <li>Participated in CTF competitions and research seminars related to information security.</li>
-          <li>Graduation project focused on developing a secure web-based communication system.</li>
-          <li>Built a solid foundation in secure coding, ethical hacking, and incident response.</li>
-        </ul>
-      </div>
+      <div id="educationCard" class="cv-card p-6"></div>
     </section>
 
-    <section id="courses" class="mt-14 scroll-mt-24">
+    <section id="courses" class="mt-16 scroll-mt-24">
       <div class="mb-6">
-        <h2 class="section-title">Courses</h2>
-        <p class="mt-2 text-muted-foreground">Focused training across backend, infrastructure, and AI.</p>
+        <h2 class="section-title" data-i18n="navCourses">Courses</h2>
+        <p class="mt-2 text-muted-foreground" data-i18n="coursesSub">Focused training across backend, infrastructure, and AI.</p>
       </div>
       <div id="courseGrid" class="grid gap-4 md:grid-cols-2"></div>
     </section>
   </main>
 
   <footer class="border-t border-border bg-muted/30 py-8">
-    <div class="mx-auto flex max-w-6xl flex-col gap-4 px-4 sm:flex-row sm:items-center sm:justify-between">
+    <div class="mx-auto flex max-w-5xl flex-col gap-4 px-4 sm:flex-row sm:items-center sm:justify-between">
       <div class="flex gap-3">
-        <a href="https://github.com/dovanhuy2298" target="_blank" rel="noopener noreferrer" class="button button-outline" aria-label="GitHub Profile">
+        <a href="https://github.com/dovanhuy2298" target="_blank" rel="noopener noreferrer" class="button button-outline" aria-label="GitHub">
           <i class="fa-brands fa-github"></i>
         </a>
-        <a href="https://linkedin.com/in/dovanhuy2298" target="_blank" rel="noopener noreferrer" class="button button-outline" aria-label="LinkedIn Profile">
+        <a href="https://linkedin.com/in/dovanhuy2298" target="_blank" rel="noopener noreferrer" class="button button-outline" aria-label="LinkedIn">
           <i class="fa-brands fa-linkedin"></i>
         </a>
       </div>
-      <p class="text-sm text-muted-foreground">© 2026 Do Van Huy. All rights reserved.</p>
+      <p class="text-sm text-muted-foreground" data-i18n="footer">© 2026 Do Van Huy. All rights reserved.</p>
     </div>
   </footer>
 </body>
