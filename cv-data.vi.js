@@ -46,7 +46,8 @@ const vi = {
       name: 'Kỹ năng chuyên môn khác',
       level: 'Phối hợp dự án, lãnh đạo và triển khai',
       items: {
-        'Technical leadership': 'Lãnh đạo kỹ thuật',
+        'Technical research & solution design': 'Tìm hiểu và đưa ra giải pháp kỹ thuật',
+        'Project team leadership': 'Lãnh đạo nhóm dự án',
         'Problem solving': 'Giải quyết vấn đề',
         'System design': 'Thiết kế hệ thống',
         'Documentation': 'Viết tài liệu',

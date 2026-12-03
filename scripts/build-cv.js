@@ -77,7 +77,7 @@ function buildDocx(L) {
   }));
   children.push(new Paragraph({
     spacing: { after: 60 },
-    children: [new TextRun({ text: profile.tagline, font: FONT, size: 22, color: ACCENT })]
+    children: [new TextRun({ text: profile.cvTagline, font: FONT, size: 22, color: ACCENT })]
   }));
   children.push(new Paragraph({
     spacing: { after: 100 },
@@ -130,7 +130,7 @@ function buildDocx(L) {
     exp.highlights.forEach(h => children.push(bullet(h)));
     children.push(new Paragraph({
       spacing: { before: 20, after: 40 },
-      children: [run(L.tech + ': ', { bold: true, size: 18, color: MUTED }), run(exp.stack.join(', '), { size: 18, color: MUTED })]
+      children: [run(L.tech + ': ', { bold: true, size: 19, color: ACCENT }), run(exp.stack.join(', '), { bold: true, size: 19, color: '1F1E1D' })]
     }));
   });
 
@@ -202,7 +202,7 @@ function buildHtml(L) {
       <div class="role">${esc(exp.role)}</div>
       <p class="muted desc">${esc(exp.description)}</p>
       <ul>${exp.highlights.map(h => `<li>${esc(h)}</li>`).join('')}</ul>
-      <div class="muted small"><b>${esc(L.tech)}:</b> ${esc(exp.stack.join(', '))}</div>
+      <div class="techline"><span class="techlabel">${esc(L.tech)}:</span> ${esc(exp.stack.join(', '))}</div>
     </div>`).join('');
 
   const earlier = experiences.slice(FULL_ENTRIES).map(exp => `
@@ -225,6 +225,8 @@ function buildHtml(L) {
   p { margin: 0 0 2px; }
   a { color: ${'#' + ACCENT}; text-decoration: none; }
   .tagline { color: ${'#' + ACCENT}; font-size: 11pt; margin: 2px 0 4px; }
+  .techline { font-size: 9.2pt; font-weight: 600; color: #1f1e1d; margin-top: 2px; }
+  .techlabel { color: #${ACCENT}; }
   .muted { color: #${MUTED}; }
   .small { font-size: 9pt; }
   .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 1px; }
@@ -239,7 +241,7 @@ function buildHtml(L) {
   h3.sub { margin: 8px 0 3px; }
 </style></head><body>
   <h1>${esc(profile.name)}</h1>
-  <div class="tagline">${esc(profile.tagline)}</div>
+  <div class="tagline">${esc(profile.cvTagline)}</div>
   <div class="small"><a href="mailto:${esc(profile.email)}">${esc(profile.email)}</a> &nbsp;|&nbsp;
     <a href="tel:${esc(profile.phoneHref)}">${esc(profile.phone)}</a> &nbsp;|&nbsp; ${esc(profile.location)} &nbsp;|&nbsp;
     <a href="${esc(profile.github)}">github.com/dovanhuy2298</a> &nbsp;|&nbsp;
