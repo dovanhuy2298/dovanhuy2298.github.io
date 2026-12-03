@@ -85,7 +85,7 @@ const experiences = [
       'Implemented multilingual translation backed by domain-specific dictionaries, keeping specialised terminology consistent in foreign-language documents.',
       'Designed supporting services: MinIO object storage, Redis caching, PostgreSQL relational data, and Python AI workers separated from the main API.'
     ],
-    stack: ['Next.js', 'NestJS', 'MinIO', 'Python', 'Redis', 'PostgreSQL', 'Qdrant', 'Neo4j', 'Keycloak']
+    stack: ['Next.js', 'NestJS', 'Node.js', 'MinIO', 'Python', 'Redis', 'PostgreSQL', 'Qdrant', 'Neo4j', 'Keycloak']
   },
   {
     company: 'DFT Vietnam JSC',
@@ -101,7 +101,7 @@ const experiences = [
       'Owned end-to-end Kubernetes deployment of the whole platform: Kafka, Flink, ClickHouse, PostgreSQL and Redis, including configuration, resource sizing and rollout.',
       'Used PostgreSQL for metadata and Redis for caching reference data used during correlation.'
     ],
-    stack: ['Kafka', 'Apache Flink', 'Java 21', 'ClickHouse', 'PostgreSQL', 'Redis', 'Kubernetes']
+    stack: ['Java 21', 'Kafka', 'Apache Flink', 'ClickHouse', 'PostgreSQL', 'Redis', 'Kubernetes']
   },
   {
     company: 'DFT Vietnam JSC',
@@ -116,7 +116,7 @@ const experiences = [
       'Exposed the service through FastAPI and improved context handling and answer relevance across multi-turn conversations.',
       'Added Redis caching and monitoring to reduce latency and repeated LLM calls, and to track response quality.'
     ],
-    stack: ['LangChain', 'Vector DB', 'FastAPI', 'MCP', 'Redis']
+    stack: ['Python', 'LangChain', 'Vector DB', 'FastAPI', 'MCP', 'Redis']
   },
   {
     company: 'DFT Vietnam JSC',
@@ -131,7 +131,7 @@ const experiences = [
       'Built API endpoints (FastAPI) and real-time data processing pipelines that serve the AI services.',
       'Worked as both backend developer and DevOps, owning environments from development to production.'
     ],
-    stack: ['AWS', 'Docker', 'Kubernetes', 'OpenAI API', 'Apache Spark', 'Python', 'FastAPI']
+    stack: ['Java', 'Apache Spark', 'Python', 'FastAPI', 'OpenAI API', 'AWS', 'Docker', 'Kubernetes']
   },
   {
     company: 'DFT Vietnam JSC',
@@ -173,7 +173,7 @@ const experiences = [
       'Built reporting dashboards and a configurable alert system for abnormal sensor readings.',
       'Optimised database queries, caching and real-time data synchronisation to keep dashboards responsive as device count grew.'
     ],
-    stack: ['ThingsBoard', 'Spring Boot', 'PostgreSQL', 'Angular', 'Leaflet Maps']
+    stack: ['Java', 'Spring Boot', 'ThingsBoard', 'Angular', 'PostgreSQL', 'Leaflet Maps']
   },
   {
     company: 'DFT Vietnam JSC',
@@ -187,7 +187,7 @@ const experiences = [
       'Integrated computer-vision features with OpenCV: face detection, motion alerts and object tracking.',
       'Stored device and event data in PostgreSQL for history and alert review.'
     ],
-    stack: ['ThingsBoard', 'Spring Boot', 'PostgreSQL', 'Ant Media Server', 'OpenCV']
+    stack: ['Java', 'Spring Boot', 'ThingsBoard', 'PostgreSQL', 'Ant Media Server', 'OpenCV']
   },
   {
     company: 'DFT Vietnam JSC',
@@ -200,7 +200,7 @@ const experiences = [
       'Developed the real-time monitoring UI with Angular and WebSocket for live sensor values and charts.',
       'Integrated IoT sensors and built PostgreSQL time-series analytics for historical trends.'
     ],
-    stack: ['ThingsBoard', 'Spring Boot', 'Angular', 'WebSocket', 'PostgreSQL']
+    stack: ['Java', 'Spring Boot', 'ThingsBoard', 'Angular', 'WebSocket', 'PostgreSQL']
   },
   {
     company: 'DFT Vietnam JSC',
@@ -213,7 +213,7 @@ const experiences = [
       'Built a real-time fraud detection workflow with Node.js and MongoDB.',
       'Developed the internal HR system with Spring Boot, Angular and MariaDB.'
     ],
-    stack: ['Spring Boot', 'Angular', 'Node.js', 'MongoDB', 'MariaDB']
+    stack: ['Java', 'Spring Boot', 'Angular', 'Node.js', 'MongoDB', 'MariaDB']
   },
   {
     company: 'DFT Vietnam JSC',
@@ -225,7 +225,7 @@ const experiences = [
       'Built web applications with Spring MVC and Node.js.',
       'Implemented RESTful APIs and MongoDB-backed real-time processing.'
     ],
-    stack: ['Spring MVC', 'Node.js', 'MongoDB', 'REST API']
+    stack: ['Java', 'Spring MVC', 'Node.js', 'MongoDB', 'REST API']
   }
 ];
 
