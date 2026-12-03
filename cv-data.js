@@ -59,7 +59,8 @@ const skills = [
     icon: 'fa-solid fa-people-arrows',
     level: 'Project collaboration, leadership, and delivery',
     items: [
-      { name: 'Technical leadership', faIcon: 'fa-solid fa-people-group', level: 'Advanced', stars: 4 },
+      { name: 'Technical research & solution design', faIcon: 'fa-solid fa-magnifying-glass-chart', level: 'Advanced', stars: 4 },
+      { name: 'Project team leadership', faIcon: 'fa-solid fa-people-group', level: 'Advanced', stars: 4 },
       { name: 'Problem solving', faIcon: 'fa-solid fa-lightbulb', level: 'Advanced', stars: 4 },
       { name: 'System design', faIcon: 'fa-solid fa-diagram-project', level: 'Advanced', stars: 4 },
       { name: 'Documentation', faIcon: 'fa-regular fa-file-lines', level: 'Advanced', stars: 4 },
