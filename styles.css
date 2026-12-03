@@ -268,3 +268,23 @@ textarea.field, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consol
 .dark .pill-bad { color: hsl(0 80% 70%); }
 .dark .pill-warn { color: hsl(40 90% 65%); }
 .mark-overlap { background: hsl(var(--primary) / .22); border-radius: 3px; }
+
+.skill-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: .55rem 0;
+  border-bottom: 1px solid hsl(var(--border));
+  font-size: .9rem;
+}
+.skill-row:last-child { border-bottom: 0; }
+.skill-name { display: inline-flex; align-items: center; gap: .5rem; font-weight: 500; }
+.skill-meta { display: inline-flex; align-items: center; gap: .6rem; color: hsl(var(--muted-foreground)); font-size: .8rem; white-space: nowrap; }
+.skill-years {
+  border-radius: 999px;
+  background: hsl(var(--primary) / .1);
+  color: hsl(var(--primary));
+  padding: .1rem .55rem;
+  font-weight: 600;
+}

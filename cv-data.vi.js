@@ -10,10 +10,13 @@ const vi = {
     courses: 'Khóa học',
     tech: 'Công nghệ',
     familiar: 'quen thuộc',
-    present: 'Hiện tại'
+    present: 'Hiện tại',
+    year: 'năm',
+    years: 'năm'
   },
 
   profile: {
+    name: 'Đỗ Văn Huy',
     location: 'Hà Nội, Việt Nam',
     summary: 'Lập trình viên Fullstack với kinh nghiệm vững về Java/Spring, Angular, DevOps và kỹ thuật AI. Có kinh nghiệm xây dựng nền tảng doanh nghiệp, hệ thống IoT, sản phẩm phân tích dữ liệu và các quy trình dữ liệu có hỗ trợ AI.',
     education: {
@@ -57,82 +60,101 @@ const vi = {
 
   experiences: {
     'Intelligent Document Management System': {
+      description: 'Nền tảng doanh nghiệp kết hợp quản lý tài liệu truyền thống với lớp tri thức AI, giúp nhân viên lưu trữ, tìm kiếm và hiểu khối lượng lớn tài liệu nội bộ (kể cả bản scan và tài liệu tiếng nước ngoài) qua tìm kiếm và chat.',
       highlights: [
-        'Phát triển nền tảng quản lý tài liệu đầy đủ chức năng, bao gồm quản lý người dùng, vai trò, phòng ban và quy trình xử lý tài liệu.',
-        'Tích hợp pipeline RAG để xử lý tài liệu tải lên qua OCR, tạo embedding và lập chỉ mục cơ sở tri thức.',
-        'Xây dựng chatbot dùng LLM hỗ trợ tìm kiếm, tóm tắt, so sánh tài liệu và trả lời câu hỏi theo ngữ cảnh.',
-        'Triển khai tính năng dịch đa ngôn ngữ dựa trên từ điển chuyên ngành, giúp tiếp cận tài liệu tiếng nước ngoài dễ hơn.',
-        'Thiết kế các dịch vụ backend hỗ trợ xác thực, lưu trữ đối tượng, truy xuất vector, biểu diễn tri thức dạng đồ thị, caching và quản lý dữ liệu quan hệ.'
+        'Xây dựng lõi DMS bằng Next.js và NestJS: quản lý người dùng, vai trò, phòng ban, tải lên/phiên bản tài liệu, cấu trúc thư mục và phân quyền truy cập, dùng Keycloak cho SSO và phân quyền theo vai trò.',
+        'Thiết kế pipeline nạp dữ liệu RAG: tài liệu tải lên đi qua OCR và trích xuất văn bản, chia đoạn, tạo embedding và lập chỉ mục vào Qdrant, chạy bất đồng bộ để việc tải lên vẫn nhanh.',
+        'Xây dựng tính năng chatbot dùng LLM cho tìm kiếm, tóm tắt, so sánh tài liệu và trả lời theo ngữ cảnh, dựa trên các đoạn truy xuất được kèm nguồn tham chiếu.',
+        'Bổ sung lớp tri thức dạng đồ thị bằng Neo4j để liên kết tài liệu, thực thể và phòng ban, cải thiện truy xuất so với chỉ dùng độ tương đồng vector.',
+        'Triển khai dịch đa ngôn ngữ dựa trên từ điển chuyên ngành, giữ thuật ngữ chuyên môn nhất quán trong tài liệu tiếng nước ngoài.',
+        'Thiết kế các dịch vụ hỗ trợ: lưu trữ đối tượng MinIO, cache Redis, dữ liệu quan hệ PostgreSQL và các worker AI bằng Python tách riêng khỏi API chính.'
       ]
     },
     '4G Datacollect for Telecommunications Enterprise': {
+      description: 'Nền tảng dữ liệu thời gian thực cho nhà mạng viễn thông: thu thập sự kiện báo hiệu 4G thô từ mạng, dựng lại các luồng truyền thông hoàn chỉnh và tính các KPI chất lượng mạng để phân tích theo khu vực và thời gian.',
       highlights: [
-        'Thiết kế và cấu hình pipeline thu thập dữ liệu dựa trên Kafka, tiếp nhận hàng trăm triệu sự kiện giao thức 4G theo thời gian thực.',
-        'Phát triển các job Flink ETL bằng Java 21 để ghép các sự kiện giao thức rời rạc thành các luồng truyền thông 4G hoàn chỉnh.',
-        'Tính toán các KPI viễn thông từ các luồng đã dựng lại, gồm thời gian thiết lập, tỷ lệ rớt, tỷ lệ thành công và tỷ lệ thất bại theo thời gian và khu vực trạm gốc.',
-        'Thiết kế bảng ClickHouse và mô hình nạp dữ liệu cho lưu trữ phân tích thời gian thực khối lượng lớn.',
-        'Chịu trách nhiệm triển khai Kubernetes end-to-end cho toàn bộ nền tảng thu thập và xử lý dữ liệu.'
+        'Thiết kế và cấu hình Kafka (topic, partition, retention, consumer group) để thu thập hàng trăm triệu sự kiện giao thức 4G theo thời gian thực.',
+        'Phát triển các job Apache Flink ETL bằng Java 21 để ghép các sự kiện rời rạc thành luồng 4G hoàn chỉnh, xử lý sự kiện đến muộn/sai thứ tự bằng event-time window và keyed state.',
+        'Tính các KPI viễn thông từ luồng đã dựng lại: thời gian thiết lập, tỷ lệ rớt, tỷ lệ thành công và thất bại, tổng hợp theo cửa sổ thời gian và khu vực trạm gốc.',
+        'Thiết kế schema bảng ClickHouse (partitioning, khóa sắp xếp, materialized aggregate) và nạp dữ liệu theo lô cho truy vấn phân tích thời gian thực khối lượng lớn.',
+        'Chịu trách nhiệm triển khai Kubernetes end-to-end cho toàn bộ nền tảng: Kafka, Flink, ClickHouse, PostgreSQL và Redis, gồm cấu hình, tính toán tài nguyên và rollout.',
+        'Dùng PostgreSQL lưu metadata và Redis cache dữ liệu tham chiếu phục vụ quá trình ghép luồng.'
       ]
     },
     'Advanced KPI Analytics Chatbot 2.0': {
+      description: 'Thế hệ thứ hai của chatbot KPI viễn thông: chuyển từ NLU dựa trên intent sang trợ lý điều khiển bởi LLM, trả lời câu hỏi nghiệp vụ từ dữ liệu KPI trực tiếp và cơ sở tri thức được tuyển chọn.',
       highlights: [
-        'Triển khai kiến trúc RAG tích hợp LangChain.',
-        'Xây dựng cơ sở tri thức KPI viễn thông tùy biến và quy trình truy xuất.',
-        'Tích hợp MCP để truy xuất dữ liệu thời gian thực chính xác và điều phối API.',
-        'Cải thiện xử lý ngữ cảnh, độ liên quan của câu trả lời, caching và giám sát.'
+        'Thiết kế và triển khai kiến trúc RAG với LangChain, gồm prompt template và bộ nhớ hội thoại.',
+        'Xây dựng cơ sở tri thức KPI viễn thông tùy biến (định nghĩa chỉ số, công thức, quy tắc nghiệp vụ) cùng quy trình truy xuất trên vector database.',
+        'Tích hợp công cụ MCP (Model Context Protocol) để mô hình lấy dữ liệu thời gian thực chính xác và điều phối các API nội bộ thay vì đoán câu trả lời.',
+        'Cung cấp dịch vụ qua FastAPI, cải thiện xử lý ngữ cảnh và độ liên quan của câu trả lời trong hội thoại nhiều lượt.',
+        'Bổ sung caching Redis và giám sát để giảm độ trễ, giảm số lần gọi LLM lặp lại và theo dõi chất lượng phản hồi.'
       ]
     },
     'Kizukai - Enterprise AI Analytics Platform': {
+      description: 'Nền tảng phân tích doanh nghiệp dùng AI sinh tạo để đẩy nhanh công việc dữ liệu cho người dùng nghiệp vụ và chuyên viên phân tích, chạy dạng microservices trên AWS.',
       highlights: [
-        'Thiết kế và triển khai hạ tầng AWS có khả năng mở rộng.',
-        'Xây dựng pipeline CI/CD cho việc triển khai microservices.',
-        'Phát triển module MetaGPT tự động sinh mã Spark ETL.',
-        'Xây dựng API và pipeline xử lý dữ liệu thời gian thực cho các dịch vụ AI.'
+        'Thiết kế và triển khai hạ tầng AWS có khả năng mở rộng cho nền tảng microservices, container được điều phối bằng Kubernetes.',
+        'Xây dựng pipeline CI/CD tự động build, kiểm thử và triển khai microservices.',
+        'Phát triển module MetaGPT dùng OpenAI API tự động sinh mã Apache Spark ETL từ yêu cầu bằng ngôn ngữ tự nhiên.',
+        'Xây dựng API (FastAPI) và pipeline xử lý dữ liệu thời gian thực phục vụ các dịch vụ AI.',
+        'Đảm nhiệm đồng thời vai trò backend và DevOps, phụ trách các môi trường từ phát triển đến production.'
       ]
     },
     'Customer Churn Prediction System': {
+      description: 'Hệ thống dữ liệu và học máy dự đoán khách hàng viễn thông có nguy cơ rời mạng, giúp đội chăm sóc khách hàng can thiệp sớm.',
       highlights: [
-        'Thiết kế pipeline ETL tự động bằng Apache Airflow.',
-        'Xây dựng quy trình biến đổi, làm sạch dữ liệu và lưu trữ trên AWS S3.',
-        'Phát triển mô hình dự đoán, feature engineering, huấn luyện và pipeline đánh giá.'
+        'Thiết kế pipeline ETL tự động bằng Apache Airflow (DAG theo lịch, retry, quản lý phụ thuộc).',
+        'Xây dựng quy trình làm sạch, biến đổi dữ liệu và lưu trữ trên AWS S3.',
+        'Phát triển mô hình dự đoán từ đầu đến cuối: feature engineering, huấn luyện, đánh giá và tái sử dụng pipeline để huấn luyện lại.',
+        'Đóng gói pipeline bằng Docker để chạy nhất quán giữa các môi trường.'
       ]
     },
     'KPI Analytics Chatbot': {
+      description: 'Trợ lý hội thoại cho phép nhân viên viễn thông hỏi các KPI mạng bằng ngôn ngữ tự nhiên thay vì tự dựng báo cáo.',
       highlights: [
-        'Xây dựng pipeline NLU tùy biến bằng framework RASA.',
-        'Triển khai truy xuất và phân tích nhanh các chỉ số KPI viễn thông.',
-        'Tích hợp chatbot với các hệ thống business intelligence.'
+        'Xây dựng pipeline NLU tùy biến bằng RASA: intent, entity, slot và dialogue story cho các câu hỏi KPI.',
+        'Triển khai truy xuất và phân tích nhanh các chỉ số KPI viễn thông trên PostgreSQL.',
+        'Cung cấp action của chatbot qua FastAPI và tích hợp với các hệ thống business intelligence hiện có.',
+        'Container hóa dịch vụ bằng Docker để triển khai.'
       ]
     },
     'IoT Platform for Agriculture 2.0': {
+      description: 'Bản nâng cấp lớn của nền tảng IoT nông nghiệp thông minh: giám sát cảm biến ngoài đồng và cảnh báo nông dân khi có điều kiện bất thường.',
       highlights: [
-        'Dẫn dắt nâng cấp nền tảng với cải tiến UI/UX bằng Angular Material.',
-        'Triển khai bản đồ tương tác, dashboard báo cáo và hệ thống cảnh báo.',
-        'Tối ưu truy vấn cơ sở dữ liệu, caching và đồng bộ dữ liệu thời gian thực.'
+        'Dẫn dắt nâng cấp nền tảng, thiết kế lại UI/UX bằng Angular Material.',
+        'Triển khai bản đồ tương tác bằng Leaflet hiển thị trang trại, thiết bị và trạng thái cảm biến trực tiếp.',
+        'Xây dựng dashboard báo cáo và hệ thống cảnh báo cấu hình được cho các chỉ số cảm biến bất thường.',
+        'Tối ưu truy vấn cơ sở dữ liệu, caching và đồng bộ dữ liệu thời gian thực để dashboard luôn mượt khi số thiết bị tăng.'
       ]
     },
     'Cloud Camera Platform': {
+      description: 'Nền tảng đám mây để kết nối, xem và quản lý camera nhiều nhà cung cấp tại một nơi, có video trực tiếp và cảnh báo thông minh.',
       highlights: [
-        'Phát triển tích hợp camera đa nhà cung cấp bằng ThingsBoard và Spring Boot.',
+        'Phát triển tích hợp camera đa nhà cung cấp trên ThingsBoard và Spring Boot, xử lý nhiều giao thức thiết bị sau một API thống nhất.',
         'Triển khai streaming video thời gian thực với Ant Media Server và WebSocket.',
-        'Tích hợp các tính năng thị giác máy tính như nhận diện khuôn mặt, cảnh báo chuyển động và theo dõi đối tượng.'
+        'Tích hợp thị giác máy tính bằng OpenCV: nhận diện khuôn mặt, cảnh báo chuyển động và theo dõi đối tượng.',
+        'Lưu dữ liệu thiết bị và sự kiện trên PostgreSQL để xem lại lịch sử và cảnh báo.'
       ]
     },
     'IoT Platform for Aquaculture': {
+      description: 'Nền tảng giám sát IoT cho trang trại cá, tôm: theo dõi cảm biến chất lượng nước theo thời gian thực và hỗ trợ ra quyết định dựa trên dữ liệu.',
       highlights: [
-        'Xây dựng nền tảng giám sát IoT có khả năng mở rộng bằng ThingsBoard và Spring Boot.',
-        'Phát triển giao diện giám sát thời gian thực bằng Angular và WebSocket.',
-        'Tích hợp cảm biến IoT và phân tích chuỗi thời gian trên PostgreSQL.'
+        'Xây dựng backend giám sát IoT có khả năng mở rộng bằng ThingsBoard và Spring Boot.',
+        'Phát triển giao diện giám sát thời gian thực bằng Angular và WebSocket, hiển thị giá trị cảm biến và biểu đồ trực tiếp.',
+        'Tích hợp cảm biến IoT và xây dựng phân tích chuỗi thời gian trên PostgreSQL cho xu hướng lịch sử.'
       ]
     },
     'Payment Gateway, Fraud Detection, Internal HR System': {
+      description: 'Ba dự án đầu tiên về thanh toán, an toàn và công cụ nội bộ: cổng thanh toán Google Play, quy trình phát hiện gian lận và hệ thống nhân sự nội bộ.',
       highlights: [
-        'Xử lý các giao dịch cổng thanh toán Google Play khối lượng lớn.',
+        'Xử lý các giao dịch cổng thanh toán Google Play khối lượng lớn bằng Spring Boot.',
         'Xây dựng quy trình phát hiện gian lận thời gian thực bằng Node.js và MongoDB.',
         'Phát triển hệ thống nhân sự nội bộ bằng Spring Boot, Angular và MariaDB.'
       ]
     },
     'Internal Research Web Applications': {
+      description: 'Các dự án nghiên cứu thời gian thực tập, dùng để làm quen công nghệ của công ty và dựng thử ứng dụng web.',
       highlights: [
         'Xây dựng ứng dụng web bằng Spring MVC và Node.js.',
         'Triển khai RESTful API và xử lý thời gian thực dựa trên MongoDB.'
@@ -168,7 +190,7 @@ function localizeData(base, tr) {
     }),
     experiences: base.experiences.map(e => {
       const t = tr.experiences[e.project] || {};
-      return { ...e, role: t.role || e.role, highlights: t.highlights || e.highlights,
+      return { ...e, role: t.role || e.role, description: t.description || e.description, highlights: t.highlights || e.highlights,
         date: e.date.replace('Present', tr.labels.present) };
     }),
     courses: base.courses.map(c => {

@@ -15,7 +15,7 @@ let profile, skills, experiences, courses;
 const LANGS = [
   { code: 'en', suffix: '', htmlLang: 'en', serif: 'Georgia', labels: {
     summary: 'Summary', skills: 'Skills', experience: 'Experience', earlier: 'Earlier projects',
-    education: 'Education', courses: 'Courses', tech: 'Tech', familiar: 'familiar' } },
+    education: 'Education', courses: 'Courses', tech: 'Tech', familiar: 'familiar', year: 'year', years: 'years' } },
   // Georgia has no stacked-diacritic capitals (e.g. Ắ, Ấ), so Vietnamese uses Cambria.
   { code: 'vi', suffix: '-vi', htmlLang: 'vi', serif: 'Cambria', labels: vi.labels }
 ];
@@ -24,12 +24,14 @@ const LANGS = [
 const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, 'assets', 'cv');
 const BASE = 'DoVanHuy-CV';
-const FULL_ENTRIES = 4; // newest entries keep full bullets; older ones become one line
+const FULL_ENTRIES = 99; // entries up to this index keep description + full bullets; the rest become one line
 const ACCENT = 'C96442';
 const MUTED = '5F5E59';
 
 const coreSkills = skill => skill.items.filter(i => i.stars >= 4).map(i => i.name);
 const familiarSkills = skill => skill.items.filter(i => i.stars < 4).map(i => i.name);
+const hasYears = skill => skill.items.some(i => i.years);
+const yearsText = (i, L) => i.years + ' ' + (i.years === 1 ? L.year : L.years);
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 // ---------------------------------------------------------------- DOCX
@@ -93,6 +95,16 @@ function buildDocx(L) {
 
   children.push(heading(L.skills));
   skills.forEach(skill => {
+    if (hasYears(skill)) {
+      children.push(new Paragraph({ spacing: { before: 60, after: 20 }, keepNext: true, children: [run(skill.name, { bold: true })] }));
+      skill.items.forEach(i => children.push(new Paragraph({
+        spacing: { after: 10 },
+        indent: { left: 220 },
+        tabStops: [{ type: TabStopType.RIGHT, position: WIDTH }],
+        children: [run(i.name), run('	' + i.level + ' · ' + yearsText(i, L), { color: MUTED, size: 18 })]
+      })));
+      return;
+    }
     const fam = familiarSkills(skill);
     children.push(new Paragraph({
       spacing: { after: 30 },
@@ -106,10 +118,14 @@ function buildDocx(L) {
 
   children.push(heading(L.experience + ' · ' + profile.company));
   experiences.slice(0, FULL_ENTRIES).forEach(exp => {
-    children.push(entryTitle(exp.project, exp.date));
+    children.push(entryTitle(exp.project + ' - ' + exp.company, exp.date));
     children.push(new Paragraph({
       spacing: { after: 30 }, keepNext: true,
       children: [run(exp.role, { color: ACCENT, italics: true })]
+    }));
+    children.push(new Paragraph({
+      spacing: { after: 30 }, keepNext: true,
+      children: [run(exp.description, { color: MUTED })]
     }));
     exp.highlights.forEach(h => children.push(bullet(h)));
     children.push(new Paragraph({
@@ -118,7 +134,7 @@ function buildDocx(L) {
     }));
   });
 
-  children.push(new Paragraph({
+  if (experiences.length > FULL_ENTRIES) children.push(new Paragraph({
     spacing: { before: 120, after: 40 }, keepNext: true,
     children: [new TextRun({ text: L.earlier, font: SERIF, size: 21, bold: true })]
   }));
@@ -127,7 +143,7 @@ function buildDocx(L) {
       spacing: { after: 20 },
       tabStops: [{ type: TabStopType.RIGHT, position: WIDTH }],
       children: [
-        run(exp.project, { bold: true }), run(' · ' + exp.role, { color: MUTED }),
+        run(exp.project + ' - ' + exp.company, { bold: true }), run(' · ' + exp.role, { color: MUTED }),
         run('\t' + exp.date, { size: 18, color: MUTED })
       ]
     }));
@@ -171,6 +187,10 @@ function buildDocx(L) {
 // ---------------------------------------------------------------- PDF (HTML -> Edge/Chrome)
 function buildHtml(L) {
   const skillRows = skills.map(skill => {
+    if (hasYears(skill)) {
+      return '<p class="skillhead"><b>' + esc(skill.name) + '</b></p>' + skill.items.map(i =>
+        '<div class="row skill"><span>' + esc(i.name) + '</span><span class="muted small">' + esc(i.level + ' · ' + yearsText(i, L)) + '</span></div>').join('');
+    }
     const fam = familiarSkills(skill);
     return `<p><b>${esc(skill.name)}:</b> ${esc(coreSkills(skill).join(', '))}` +
       (fam.length ? ` <span class="muted">(${esc(L.familiar)}: ${esc(fam.join(', '))})</span>` : '') + '</p>';
@@ -178,14 +198,15 @@ function buildHtml(L) {
 
   const full = experiences.slice(0, FULL_ENTRIES).map(exp => `
     <div class="entry">
-      <div class="row"><h3>${esc(exp.project)}</h3><span class="muted small">${esc(exp.date)}</span></div>
+      <div class="row"><h3>${esc(exp.project)} <span class="muted co">- ${esc(exp.company)}</span></h3><span class="muted small">${esc(exp.date)}</span></div>
       <div class="role">${esc(exp.role)}</div>
+      <p class="muted desc">${esc(exp.description)}</p>
       <ul>${exp.highlights.map(h => `<li>${esc(h)}</li>`).join('')}</ul>
       <div class="muted small"><b>${esc(L.tech)}:</b> ${esc(exp.stack.join(', '))}</div>
     </div>`).join('');
 
   const earlier = experiences.slice(FULL_ENTRIES).map(exp => `
-    <div class="row"><span><b>${esc(exp.project)}</b> <span class="muted">· ${esc(exp.role)}</span></span><span class="muted small">${esc(exp.date)}</span></div>`).join('');
+    <div class="row"><span><b>${esc(exp.project)} - ${esc(exp.company)}</b> <span class="muted">· ${esc(exp.role)}</span></span><span class="muted small">${esc(exp.date)}</span></div>`).join('');
 
   const courseRows = courses.map(c =>
     `<p><b>${esc(c.title)}</b> <span class="muted">(${esc(c.platform)}) — ${esc(c.items.join('; '))}</span></p>`).join('');
@@ -194,12 +215,13 @@ function buildHtml(L) {
 <style>
   @page { size: A4; margin: 13mm 15mm; }
   * { box-sizing: border-box; }
-  body { margin: 0; font: 9.5pt/1.4 Calibri, 'Segoe UI', Arial, sans-serif; color: #1f1e1d; }
+  body { margin: 0; font: 9.2pt/1.34 Calibri, 'Segoe UI', Arial, sans-serif; color: #1f1e1d; }
   h1, h2, h3 { font-family: ${L.serif}, Georgia, 'Times New Roman', serif; margin: 0; }
   h1 { font-size: 26pt; font-weight: 400; line-height: 1.1; }
   h2 { font-size: 10pt; letter-spacing: .12em; text-transform: uppercase; color: ${'#' + ACCENT};
        border-bottom: 1.2px solid ${'#' + ACCENT}; padding-bottom: 2px; margin: 12px 0 5px; break-after: avoid; }
   h3 { font-size: 10.5pt; }
+  .co { font-family: inherit; font-size: 8.5pt; font-weight: 400; }
   p { margin: 0 0 2px; }
   a { color: ${'#' + ACCENT}; text-decoration: none; }
   .tagline { color: ${'#' + ACCENT}; font-size: 11pt; margin: 2px 0 4px; }
@@ -207,6 +229,9 @@ function buildHtml(L) {
   .small { font-size: 9pt; }
   .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 1px; }
   .entry { margin-top: 6px; break-inside: avoid; }
+  .skillhead { margin-top: 4px; }
+  .skill { padding-left: 11px; }
+  .desc { margin-bottom: 2px; }
   .role { color: ${'#' + ACCENT}; font-style: italic; margin-bottom: 2px; }
   ul { margin: 0; padding-left: 14px; }
   li { margin-bottom: 1px; }
@@ -222,7 +247,7 @@ function buildHtml(L) {
   <h2>${esc(L.summary)}</h2><p>${esc(profile.summary)}</p>
   <h2>${esc(L.skills)}</h2>${skillRows}
   <h2>${esc(L.experience)} · ${esc(profile.company)}</h2>${full}
-  <h3 class="sub">${esc(L.earlier)}</h3>${earlier}
+  ${earlier ? `<h3 class="sub">${esc(L.earlier)}</h3>${earlier}` : ""}
   <h2>${esc(L.education)}</h2>
   <div class="row"><h3>${esc(profile.education.school)}</h3><span class="muted small">${esc(profile.education.date)}</span></div>
   <div class="role">${esc(profile.education.degree)}</div>

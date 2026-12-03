@@ -7,7 +7,7 @@ const UI = {
     skillsSub: 'Core technologies and practical proficiency.',
     experienceSub: 'Selected work history and key project contributions.',
     coursesSub: 'Focused training across backend, infrastructure, and AI.',
-    familiar: 'Familiar', present: 'Present',
+    familiar: 'Familiar', present: 'Present', year: 'yr', years: 'yrs',
     footer: '© 2026 Do Van Huy. All rights reserved.',
     themeAria: 'Toggle dark mode', downloadAria: 'Download CV', langAria: 'Switch language',
     pageTitle: 'Do Van Huy - Fullstack & AI Engineer',
@@ -20,7 +20,7 @@ const UI = {
     skillsSub: 'Các công nghệ cốt lõi và mức độ thành thạo thực tế.',
     experienceSub: 'Quá trình làm việc và các đóng góp chính trong dự án.',
     coursesSub: 'Đào tạo chuyên sâu về backend, hạ tầng và AI.',
-    familiar: 'Quen thuộc', present: 'Hiện tại',
+    familiar: 'Quen thuộc', present: 'Hiện tại', year: 'năm', years: 'năm',
     footer: '© 2026 Do Van Huy. Bảo lưu mọi quyền.',
     themeAria: 'Bật/tắt chế độ tối', downloadAria: 'Tải CV', langAria: 'Đổi ngôn ngữ',
     pageTitle: 'Do Van Huy - Fullstack & AI Engineer',
@@ -105,6 +105,11 @@ function renderSkills() {
       ? `<span class="si" style="--icon:url(assets/icons/${item.si}.svg)" aria-hidden="true"></span>`
       : item.faIcon ? `<i class="${item.faIcon} chip-fa" aria-hidden="true"></i>` : '';
     const chips = (list, cls) => list.map(item => `<span class="chip ${cls}">${glyph(item)}${item.name}</span>`).join('');
+    const rows = skill.items.some(item => item.years) ? skill.items.map(item => `
+      <li class="skill-row">
+        <span class="skill-name">${glyph(item)}${item.name}</span>
+        <span class="skill-meta">${item.level}<span class="skill-years">${item.years} ${ui(item.years === 1 ? 'year' : 'years')}</span></span>
+      </li>`).join('') : '';
     return `
       <article class="cv-card p-6">
         <div class="flex items-center gap-3">
@@ -112,8 +117,8 @@ function renderSkills() {
           <h3 class="text-xl font-medium">${skill.name}</h3>
         </div>
         <p class="mt-2 text-sm text-muted-foreground">${skill.level}</p>
-        <div class="mt-5 flex flex-wrap gap-2">${chips(core, 'chip-core')}</div>
-        ${familiar.length ? `
+        ${rows ? `<ul class="mt-4">${rows}</ul>` : `<div class="mt-5 flex flex-wrap gap-2">${chips(core, 'chip-core')}</div>`}
+        ${!rows && familiar.length ? `
           <p class="mb-2 mt-5 text-xs font-medium uppercase tracking-wider text-muted-foreground">${ui('familiar')}</p>
           <div class="flex flex-wrap gap-2">${chips(familiar, 'chip-familiar')}</div>` : ''}
       </article>
@@ -121,7 +126,7 @@ function renderSkills() {
   }).join('');
 }
 
-const OPEN_EXPERIENCES = 4;
+const OPEN_EXPERIENCES = 3;
 
 function renderExperiences(keepState = false) {
   const list = document.getElementById('experienceList');
@@ -141,6 +146,7 @@ function renderExperiences(keepState = false) {
       </summary>
       <div class="exp-body cv-card -mt-px rounded-t-none border-t-0 pt-4">
         <p class="mb-3 text-sm text-muted-foreground sm:hidden">${exp.date}</p>
+        <p class="mb-3 text-sm leading-6 text-muted-foreground">${exp.description}</p>
         <ul class="bullets">
           ${exp.highlights.map(item => `<li>${item}</li>`).join('')}
         </ul>
