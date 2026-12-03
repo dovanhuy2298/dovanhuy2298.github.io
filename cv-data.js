@@ -29,14 +29,14 @@ const skills = [
     icon: 'fa-solid fa-code',
     level: 'Backend, frontend, data, and AI engineering',
     items: [
-      { name: 'Java / Spring Boot', si: 'spring', level: 'Expert', stars: 5 },
-      { name: 'Angular', si: 'angular', level: 'Advanced', stars: 4 },
-      { name: 'NestJS', si: 'nestjs', level: 'Advanced', stars: 4 },
-      { name: 'Python', si: 'python', level: 'Advanced', stars: 4 },
-      { name: 'HTML / CSS', si: 'html5', level: 'Expert', stars: 5 },
-      { name: 'SQL', faIcon: 'fa-solid fa-database', level: 'Advanced', stars: 4 },
-      { name: 'Prompt / Skills Engineering', faIcon: 'fa-solid fa-wand-magic-sparkles', level: 'Expert', stars: 5 },
-      { name: 'Vibe Coding Agent', faIcon: 'fa-solid fa-robot', level: 'Expert', stars: 5 }
+      { name: 'Java / Spring Boot', years: 7, si: 'spring', level: 'Expert', stars: 5 },
+      { name: 'Angular', years: 5, si: 'angular', level: 'Advanced', stars: 4 },
+      { name: 'NestJS', years: 1, si: 'nestjs', level: 'Advanced', stars: 4 },
+      { name: 'Python', years: 3, si: 'python', level: 'Advanced', stars: 4 },
+      { name: 'HTML / CSS', years: 7, si: 'html5', level: 'Expert', stars: 5 },
+      { name: 'SQL', years: 7, faIcon: 'fa-solid fa-database', level: 'Advanced', stars: 4 },
+      { name: 'Prompt / Skills Engineering', years: 3, faIcon: 'fa-solid fa-wand-magic-sparkles', level: 'Expert', stars: 5 },
+      { name: 'Vibe Coding Agent', years: 2, faIcon: 'fa-solid fa-robot', level: 'Expert', stars: 5 }
     ]
   },
   {
@@ -44,12 +44,12 @@ const skills = [
     icon: 'fa-solid fa-server',
     level: 'Deployment, CI/CD, cloud, and container platforms',
     items: [
-      { name: 'Docker', si: 'docker', level: 'Advanced', stars: 4 },
-      { name: 'Kubernetes', si: 'kubernetes', level: 'Intermediate', stars: 3 },
-      { name: 'GitLab CI/CD', si: 'gitlab', level: 'Advanced', stars: 4 },
-      { name: 'AWS', si: 'amazonaws', level: 'Intermediate', stars: 3 },
-      { name: 'Linux Terminal', si: 'linux', level: 'Advanced', stars: 4 },
-      { name: 'Monitoring', faIcon: 'fa-solid fa-chart-line', level: 'Intermediate', stars: 3 }
+      { name: 'Docker', years: 3, si: 'docker', level: 'Advanced', stars: 4 },
+      { name: 'Kubernetes', years: 2, si: 'kubernetes', level: 'Intermediate', stars: 3 },
+      { name: 'GitLab CI/CD', years: 2, si: 'gitlab', level: 'Advanced', stars: 4 },
+      { name: 'AWS', years: 2, si: 'amazonaws', level: 'Intermediate', stars: 3 },
+      { name: 'Linux Terminal', years: 7, si: 'linux', level: 'Advanced', stars: 4 },
+      { name: 'Monitoring', years: 2, faIcon: 'fa-solid fa-chart-line', level: 'Intermediate', stars: 3 }
     ]
   },
   {
@@ -76,12 +76,14 @@ const experiences = [
     role: 'Fullstack Developer / AI Engineer',
     date: '02/2026 - Present',
     project: 'Intelligent Document Management System',
+    description: 'Enterprise platform that combines classic document management with an AI knowledge layer, so employees can store, find and understand large volumes of internal documents (including scans and foreign-language files) through search and chat.',
     highlights: [
-      'Developed a full-featured DMS platform covering user, role, department, and document management workflows.',
-      'Integrated RAG pipelines to process uploaded documents through OCR, embedding generation, and knowledge-base indexing.',
-      'Built LLM-powered chatbot capabilities for document search, summarization, comparison, and contextual question answering.',
-      'Implemented multilingual translation features backed by domain-specific dictionaries to improve access to foreign-language documents.',
-      'Designed supporting backend services for authentication, object storage, vector retrieval, graph-based knowledge representation, caching, and relational data management.'
+      'Built the core DMS in Next.js and NestJS: user, role and department management, document upload/versioning, folder structure and permission-based access, with Keycloak for SSO and role-based authorization.',
+      'Designed the RAG ingestion pipeline: uploaded files go through OCR and text extraction, chunking, embedding generation and indexing into Qdrant, running asynchronously so uploads stay fast.',
+      'Built LLM-powered chatbot features for document search, summarization, side-by-side comparison and contextual Q&A, grounded in retrieved chunks with source references.',
+      'Added a graph-based knowledge layer in Neo4j to link documents, entities and departments, improving retrieval beyond pure vector similarity.',
+      'Implemented multilingual translation backed by domain-specific dictionaries, keeping specialised terminology consistent in foreign-language documents.',
+      'Designed supporting services: MinIO object storage, Redis caching, PostgreSQL relational data, and Python AI workers separated from the main API.'
     ],
     stack: ['Next.js', 'NestJS', 'MinIO', 'Python', 'Redis', 'PostgreSQL', 'Qdrant', 'Neo4j', 'Keycloak']
   },
@@ -90,12 +92,14 @@ const experiences = [
     role: 'Data Engineer / Flink ETL & Kubernetes Deployment Engineer',
     date: '08/2025 - 02/2026',
     project: '4G Datacollect for Telecommunications Enterprise',
+    description: 'Real-time data platform for a telecom operator that collects raw 4G signalling events from the network, rebuilds complete communication flows and computes network-quality KPIs for analysis by area and time.',
     highlights: [
-      'Designed and configured Kafka-based ingestion pipelines to collect hundreds of millions of real-time 4G protocol events.',
-      'Developed Java 21 Flink ETL jobs to correlate fragmented protocol events into complete 4G communication flows.',
-      'Calculated telecom KPIs from reconstructed flows, including setup time, drop rate, success rate, and failure rate across time and base-station area dimensions.',
-      'Designed ClickHouse tables and ingestion patterns for high-volume real-time analytical storage.',
-      'Owned end-to-end Kubernetes deployment for the full data collection and processing platform.'
+      'Designed and configured Kafka ingestion (topics, partitioning, retention, consumer groups) to collect hundreds of millions of real-time 4G protocol events.',
+      'Developed Java 21 Apache Flink ETL jobs that correlate fragmented protocol events into complete 4G flows, handling out-of-order and late events with event-time windows and keyed state.',
+      'Calculated telecom KPIs from reconstructed flows: setup time, drop rate, success rate and failure rate, aggregated by time window and base-station area.',
+      'Designed ClickHouse table schemas (partitioning, ordering keys, materialized aggregates) and batched ingestion for high-volume real-time analytical queries.',
+      'Owned end-to-end Kubernetes deployment of the whole platform: Kafka, Flink, ClickHouse, PostgreSQL and Redis, including configuration, resource sizing and rollout.',
+      'Used PostgreSQL for metadata and Redis for caching reference data used during correlation.'
     ],
     stack: ['Kafka', 'Apache Flink', 'Java 21', 'ClickHouse', 'PostgreSQL', 'Redis', 'Kubernetes']
   },
@@ -104,11 +108,13 @@ const experiences = [
     role: 'Senior Java Developer / AI Engineer',
     date: '03/2025 - 08/2025',
     project: 'Advanced KPI Analytics Chatbot 2.0',
+    description: 'Second generation of the telecom KPI chatbot: moved from intent-based NLU to an LLM-driven assistant that answers business questions from live KPI data and a curated knowledge base.',
     highlights: [
-      'Implemented RAG architecture with LangChain integration.',
-      'Developed custom telecom KPI knowledge base and retrieval workflows.',
-      'Integrated MCP for accurate real-time data retrieval and API orchestration.',
-      'Improved context handling, response relevance, caching, and monitoring.'
+      'Designed and implemented the RAG architecture with LangChain, including prompt templates and conversation memory.',
+      'Built a custom telecom KPI knowledge base (metric definitions, formulas, business rules) with retrieval workflows over a vector database.',
+      'Integrated MCP (Model Context Protocol) tools so the model fetches accurate real-time data and orchestrates internal APIs instead of guessing answers.',
+      'Exposed the service through FastAPI and improved context handling and answer relevance across multi-turn conversations.',
+      'Added Redis caching and monitoring to reduce latency and repeated LLM calls, and to track response quality.'
     ],
     stack: ['LangChain', 'Vector DB', 'FastAPI', 'MCP', 'Redis']
   },
@@ -117,11 +123,13 @@ const experiences = [
     role: 'Senior Java Developer / DevOps & AI Engineer',
     date: '04/2024 - 03/2025',
     project: 'Kizukai - Enterprise AI Analytics Platform',
+    description: 'Enterprise analytics platform that uses generative AI to speed up data work for business users and analysts, running as microservices on AWS.',
     highlights: [
-      'Architected and deployed scalable AWS infrastructure.',
-      'Implemented CI/CD pipelines for microservices deployment.',
-      'Developed MetaGPT module for automated Spark ETL code generation.',
-      'Built API endpoints and real-time data processing pipelines for AI services.'
+      'Architected and deployed scalable AWS infrastructure for the microservice platform, with containers orchestrated on Kubernetes.',
+      'Built CI/CD pipelines for automated build, test and deployment of microservices.',
+      'Developed the MetaGPT module that uses the OpenAI API to automatically generate Apache Spark ETL code from natural-language requirements.',
+      'Built API endpoints (FastAPI) and real-time data processing pipelines that serve the AI services.',
+      'Worked as both backend developer and DevOps, owning environments from development to production.'
     ],
     stack: ['AWS', 'Docker', 'Kubernetes', 'OpenAI API', 'Apache Spark', 'Python', 'FastAPI']
   },
@@ -130,10 +138,12 @@ const experiences = [
     role: 'Middle Level Java Developer / Data Engineer',
     date: '01/2024 - 03/2024',
     project: 'Customer Churn Prediction System',
+    description: 'Data and machine-learning system that predicts which telecom customers are likely to churn, so retention teams can act early.',
     highlights: [
-      'Designed automated ETL pipelines using Apache Airflow.',
-      'Built data transformation, cleaning, and AWS S3 storage workflows.',
-      'Developed predictive models, feature engineering, training, and evaluation pipeline.'
+      'Designed automated ETL pipelines with Apache Airflow (scheduled DAGs, retries, dependency management).',
+      'Built data cleaning and transformation workflows and stored datasets in AWS S3.',
+      'Developed the predictive model end to end: feature engineering, training, evaluation and reuse of the pipeline for retraining.',
+      'Packaged the pipeline with Docker for reproducible runs across environments.'
     ],
     stack: ['Python', 'Apache Airflow', 'AWS S3', 'Scikit-learn', 'Pandas', 'Docker']
   },
@@ -142,10 +152,12 @@ const experiences = [
     role: 'Middle Level Java Developer / AI Engineer',
     date: '10/2023 - 12/2023',
     project: 'KPI Analytics Chatbot',
+    description: 'Conversational assistant that lets telecom staff ask for network KPIs in natural language instead of building reports by hand.',
     highlights: [
-      'Built custom NLU pipeline using RASA framework.',
-      'Implemented fast KPI retrieval and analysis for telecom metrics.',
-      'Integrated chatbot with business intelligence systems.'
+      'Built a custom NLU pipeline with the RASA framework: intents, entities, slots and dialogue stories for KPI questions.',
+      'Implemented fast KPI retrieval and analysis over PostgreSQL for telecom metrics.',
+      'Exposed chatbot actions through FastAPI and integrated with existing business intelligence systems.',
+      'Containerised the services with Docker for deployment.'
     ],
     stack: ['RASA', 'Python', 'PostgreSQL', 'FastAPI', 'Docker']
   },
@@ -154,10 +166,12 @@ const experiences = [
     role: 'Middle Level Java Developer',
     date: '01/2023 - 05/2023',
     project: 'IoT Platform for Agriculture 2.0',
+    description: 'Major upgrade of an IoT platform for smart farming that monitors sensors in the field and alerts farmers to abnormal conditions.',
     highlights: [
-      'Led platform upgrade with Angular Material UI/UX improvements.',
-      'Implemented interactive maps, reporting dashboards, and alert system.',
-      'Optimized database queries, caching, and real-time data synchronization.'
+      'Led the platform upgrade, redesigning the UI/UX with Angular Material.',
+      'Implemented interactive maps with Leaflet to show farms, devices and live sensor status.',
+      'Built reporting dashboards and a configurable alert system for abnormal sensor readings.',
+      'Optimised database queries, caching and real-time data synchronisation to keep dashboards responsive as device count grew.'
     ],
     stack: ['ThingsBoard', 'Spring Boot', 'PostgreSQL', 'Angular', 'Leaflet Maps']
   },
@@ -166,10 +180,12 @@ const experiences = [
     role: 'Junior Java Developer',
     date: '10/2021 - 12/2022',
     project: 'Cloud Camera Platform',
+    description: 'Cloud platform to connect, view and manage cameras from different vendors in one place, with live video and intelligent alerts.',
     highlights: [
-      'Developed multi-vendor camera integration using ThingsBoard and Spring Boot.',
+      'Developed multi-vendor camera integration on ThingsBoard and Spring Boot, handling different device protocols behind one API.',
       'Implemented real-time video streaming with Ant Media Server and WebSocket.',
-      'Integrated computer vision features such as face detection, motion alerts, and object tracking.'
+      'Integrated computer-vision features with OpenCV: face detection, motion alerts and object tracking.',
+      'Stored device and event data in PostgreSQL for history and alert review.'
     ],
     stack: ['ThingsBoard', 'Spring Boot', 'PostgreSQL', 'Ant Media Server', 'OpenCV']
   },
@@ -178,10 +194,11 @@ const experiences = [
     role: 'Junior Java Developer',
     date: '01/2021 - 10/2021',
     project: 'IoT Platform for Aquaculture',
+    description: 'IoT monitoring platform for fish and shrimp farms that tracks water-quality sensors in real time and supports data-driven decisions.',
     highlights: [
-      'Built scalable IoT monitoring platform using ThingsBoard and Spring Boot.',
-      'Developed real-time monitoring UI with Angular and WebSocket.',
-      'Integrated IoT sensors and PostgreSQL time-series analytics.'
+      'Built the scalable IoT monitoring backend with ThingsBoard and Spring Boot.',
+      'Developed the real-time monitoring UI with Angular and WebSocket for live sensor values and charts.',
+      'Integrated IoT sensors and built PostgreSQL time-series analytics for historical trends.'
     ],
     stack: ['ThingsBoard', 'Spring Boot', 'Angular', 'WebSocket', 'PostgreSQL']
   },
@@ -190,10 +207,11 @@ const experiences = [
     role: 'Fresher Java Developer',
     date: '11/2019 - 06/2020',
     project: 'Payment Gateway, Fraud Detection, Internal HR System',
+    description: 'Three early projects covering payments, security and internal tooling: a Google Play payment gateway, a fraud-detection workflow and an internal HR system.',
     highlights: [
-      'Handled high-volume Google Play payment gateway transactions.',
-      'Built real-time fraud detection workflow with Node.js and MongoDB.',
-      'Developed internal HR system with Spring Boot, Angular, and MariaDB.'
+      'Handled high-volume Google Play payment gateway transactions in Spring Boot.',
+      'Built a real-time fraud detection workflow with Node.js and MongoDB.',
+      'Developed the internal HR system with Spring Boot, Angular and MariaDB.'
     ],
     stack: ['Spring Boot', 'Angular', 'Node.js', 'MongoDB', 'MariaDB']
   },
@@ -202,6 +220,7 @@ const experiences = [
     role: 'Java Research Intern',
     date: '09/2019 - 10/2019',
     project: 'Internal Research Web Applications',
+    description: 'Internship research projects used to learn the company stack and prototype web applications.',
     highlights: [
       'Built web applications with Spring MVC and Node.js.',
       'Implemented RESTful APIs and MongoDB-backed real-time processing.'
