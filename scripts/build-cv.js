@@ -77,7 +77,7 @@ function buildDocx(L) {
   }));
   children.push(new Paragraph({
     spacing: { after: 60 },
-    children: [new TextRun({ text: profile.cvTagline, font: FONT, size: 22, color: ACCENT })]
+    children: [new TextRun({ text: profile.tagline, font: FONT, size: 22, color: ACCENT })]
   }));
   children.push(new Paragraph({
     spacing: { after: 100 },
@@ -241,7 +241,7 @@ function buildHtml(L) {
   h3.sub { margin: 8px 0 3px; }
 </style></head><body>
   <h1>${esc(profile.name)}</h1>
-  <div class="tagline">${esc(profile.cvTagline)}</div>
+  <div class="tagline">${esc(profile.tagline)}</div>
   <div class="small"><a href="mailto:${esc(profile.email)}">${esc(profile.email)}</a> &nbsp;|&nbsp;
     <a href="tel:${esc(profile.phoneHref)}">${esc(profile.phone)}</a> &nbsp;|&nbsp; ${esc(profile.location)} &nbsp;|&nbsp;
     <a href="${esc(profile.github)}">github.com/dovanhuy2298</a> &nbsp;|&nbsp;

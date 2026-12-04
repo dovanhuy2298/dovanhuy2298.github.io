@@ -2,7 +2,6 @@
 const profile = {
   name: 'Do Van Huy',
   tagline: 'Fullstack Developer & AI Engineer',
-  cvTagline: 'Fullstack & Agentic Engineer',
   summary: 'Fullstack Developer with strong Java/Spring, Angular, DevOps, and AI engineering experience. Experienced in building enterprise platforms, IoT systems, analytics products, and AI-assisted data workflows.',
   email: 'dovanhuy2298@gmail.com',
   phone: '+84 339 948 132',
