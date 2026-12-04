@@ -97,6 +97,7 @@ const vi = {
       highlights: [
         'Thiết kế và triển khai hạ tầng AWS có khả năng mở rộng cho nền tảng microservices, container được điều phối bằng Kubernetes.',
         'Xây dựng pipeline CI/CD tự động build, kiểm thử và triển khai microservices.',
+        'Thiết kế API backend bằng framework NestJS cho các tính năng quản lý cơ bản của hệ thống.',
         'Phát triển module MetaGPT dùng OpenAI API tự động sinh mã Apache Spark ETL từ yêu cầu bằng ngôn ngữ tự nhiên.',
         'Xây dựng API (FastAPI) và pipeline xử lý dữ liệu thời gian thực phục vụ các dịch vụ AI.',
         'Đảm nhiệm đồng thời vai trò backend và DevOps, phụ trách các môi trường từ phát triển đến production.'

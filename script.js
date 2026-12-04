@@ -10,8 +10,8 @@ const UI = {
     familiar: 'Familiar', present: 'Present', year: 'yr', years: 'yrs',
     footer: '© 2026 Do Van Huy. All rights reserved.',
     themeAria: 'Toggle dark mode', downloadAria: 'Download CV', langAria: 'Switch language',
-    pageTitle: 'Do Van Huy - Fullstack & AI Engineer',
-    pageDesc: 'Do Van Huy - Fullstack & AI Engineer. Java, Angular, data pipelines, LLM/RAG. Open to new opportunities.'
+    pageTitle: 'Do Van Huy - Fullstack Developer & AI Engineer',
+    pageDesc: 'Do Van Huy - Fullstack Developer & AI Engineer. Open to new opportunities.'
   },
   vi: {
     navSkills: 'Kỹ năng', navExperience: 'Kinh nghiệm', navEducation: 'Học vấn', navCourses: 'Khóa học', navProjects: 'Dự án phụ',
@@ -23,8 +23,8 @@ const UI = {
     familiar: 'Quen thuộc', present: 'Hiện tại', year: 'năm', years: 'năm',
     footer: '© 2026 Do Van Huy. Bảo lưu mọi quyền.',
     themeAria: 'Bật/tắt chế độ tối', downloadAria: 'Tải CV', langAria: 'Đổi ngôn ngữ',
-    pageTitle: 'Do Van Huy - Fullstack & AI Engineer',
-    pageDesc: 'Do Van Huy - Fullstack & AI Engineer. Java, Angular, data pipeline, LLM/RAG. Đang sẵn sàng đón nhận cơ hội mới.'
+    pageTitle: 'Do Van Huy - Fullstack Developer & AI Engineer',
+    pageDesc: 'Do Van Huy - Fullstack Developer & AI Engineer. Đang sẵn sàng đón nhận cơ hội mới.'
   }
 };
 

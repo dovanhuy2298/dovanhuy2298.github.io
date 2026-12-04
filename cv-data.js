@@ -1,7 +1,7 @@
 // Single source of truth for the website and the generated Word/PDF CV.
 const profile = {
   name: 'Do Van Huy',
-  tagline: 'Fullstack & AI Engineer · Java, Angular, Data pipelines, LLM/RAG',
+  tagline: 'Fullstack Developer & AI Engineer',
   cvTagline: 'Fullstack & Agentic Engineer',
   summary: 'Fullstack Developer with strong Java/Spring, Angular, DevOps, and AI engineering experience. Experienced in building enterprise platforms, IoT systems, analytics products, and AI-assisted data workflows.',
   email: 'dovanhuy2298@gmail.com',
@@ -31,11 +31,11 @@ const skills = [
     level: 'Backend, frontend, data, and AI engineering',
     items: [
       { name: 'Java / Spring Boot', years: 7, si: 'spring', level: 'Expert', stars: 5 },
-      { name: 'Angular', years: 5, si: 'angular', level: 'Advanced', stars: 4 },
-      { name: 'NestJS', years: 1, si: 'nestjs', level: 'Advanced', stars: 4 },
+      { name: 'Node.js / NestJS', years: 3, si: 'nestjs', level: 'Advanced', stars: 4 },
       { name: 'Python', years: 3, si: 'python', level: 'Advanced', stars: 4 },
+      { name: 'Angular', years: 5, si: 'angular', level: 'Advanced', stars: 4 },
       { name: 'HTML / CSS', years: 7, si: 'html5', level: 'Expert', stars: 5 },
-      { name: 'SQL', years: 7, faIcon: 'fa-solid fa-database', level: 'Advanced', stars: 4 },
+      { name: 'SQL (PostgreSQL, MSSQL)', years: 7, faIcon: 'fa-solid fa-database', level: 'Advanced', stars: 4 },
       { name: 'Prompt / Skills Engineering', years: 3, faIcon: 'fa-solid fa-wand-magic-sparkles', level: 'Expert', stars: 5 },
       { name: 'Vibe Coding Agent', years: 2, faIcon: 'fa-solid fa-robot', level: 'Expert', stars: 5 }
     ]
@@ -103,7 +103,7 @@ const experiences = [
       'Owned end-to-end Kubernetes deployment of the whole platform: Kafka, Flink, ClickHouse, PostgreSQL and Redis, including configuration, resource sizing and rollout.',
       'Used PostgreSQL for metadata and Redis for caching reference data used during correlation.'
     ],
-    stack: ['Java 21', 'Kafka', 'Apache Flink', 'ClickHouse', 'PostgreSQL', 'Redis', 'Kubernetes']
+    stack: ['Java 21', 'Microservices', 'Kafka', 'Apache Flink', 'ClickHouse', 'PostgreSQL', 'Redis', 'Kubernetes']
   },
   {
     company: 'DFT Vietnam JSC',
@@ -129,11 +129,12 @@ const experiences = [
     highlights: [
       'Architected and deployed scalable AWS infrastructure for the microservice platform, with containers orchestrated on Kubernetes.',
       'Built CI/CD pipelines for automated build, test and deployment of microservices.',
+      'Designed backend APIs with the NestJS framework for the basic management features of the system.',
       'Developed the MetaGPT module that uses the OpenAI API to automatically generate Apache Spark ETL code from natural-language requirements.',
       'Built API endpoints (FastAPI) and real-time data processing pipelines that serve the AI services.',
       'Worked as both backend developer and DevOps, owning environments from development to production.'
     ],
-    stack: ['Java', 'Apache Spark', 'Python', 'FastAPI', 'OpenAI API', 'AWS', 'Docker', 'Kubernetes']
+    stack: ['Java', 'NestJS', 'Node.js', 'Apache Spark', 'Python', 'FastAPI', 'OpenAI API', 'Microservices', 'AWS', 'Docker', 'Kubernetes']
   },
   {
     company: 'DFT Vietnam JSC',
@@ -175,7 +176,7 @@ const experiences = [
       'Built reporting dashboards and a configurable alert system for abnormal sensor readings.',
       'Optimised database queries, caching and real-time data synchronisation to keep dashboards responsive as device count grew.'
     ],
-    stack: ['Java', 'Spring Boot', 'ThingsBoard', 'Angular', 'PostgreSQL', 'Leaflet Maps']
+    stack: ['Java', 'Spring Boot', 'Microservices', 'ThingsBoard', 'Angular', 'PostgreSQL', 'Leaflet Maps']
   },
   {
     company: 'DFT Vietnam JSC',
@@ -189,7 +190,7 @@ const experiences = [
       'Integrated computer-vision features with OpenCV: face detection, motion alerts and object tracking.',
       'Stored device and event data in PostgreSQL for history and alert review.'
     ],
-    stack: ['Java', 'Spring Boot', 'ThingsBoard', 'PostgreSQL', 'Ant Media Server', 'OpenCV']
+    stack: ['Java', 'Spring Boot', 'Microservices', 'ThingsBoard', 'PostgreSQL', 'Ant Media Server', 'OpenCV']
   },
   {
     company: 'DFT Vietnam JSC',
@@ -202,7 +203,7 @@ const experiences = [
       'Developed the real-time monitoring UI with Angular and WebSocket for live sensor values and charts.',
       'Integrated IoT sensors and built PostgreSQL time-series analytics for historical trends.'
     ],
-    stack: ['Java', 'Spring Boot', 'ThingsBoard', 'Angular', 'WebSocket', 'PostgreSQL']
+    stack: ['Java', 'Spring Boot', 'Microservices', 'ThingsBoard', 'Angular', 'WebSocket', 'PostgreSQL']
   },
   {
     company: 'DFT Vietnam JSC',
