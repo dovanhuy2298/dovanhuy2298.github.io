@@ -21,7 +21,7 @@ const vi = {
     summary: 'Lập trình viên Fullstack với kinh nghiệm vững về Java/Spring, Angular, DevOps và kỹ thuật AI. Có kinh nghiệm xây dựng nền tảng doanh nghiệp, hệ thống IoT, sản phẩm phân tích dữ liệu và các quy trình dữ liệu có hỗ trợ AI.',
     education: {
       school: 'Học viện Kỹ thuật mật mã',
-      degree: 'Kỹ sư An toàn thông tin',
+      degree: 'Tốt nghiệp Kỹ sư An toàn thông tin, loại Khá',
       date: '2016 - 2021',
       points: [
         'Hoàn thành chương trình đào tạo toàn diện về an ninh mạng, giao thức mật mã và an toàn hệ thống.',

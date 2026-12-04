@@ -13,7 +13,7 @@ const profile = {
   company: 'DFT Vietnam JSC',
   education: {
     school: 'Academy of Cryptography Techniques',
-    degree: 'B.Eng. in Information Security',
+    degree: 'Graduated as Engineer in Information Security (Good classification)',
     date: '2016 - 2021',
     points: [
       'Completed a comprehensive curriculum in cybersecurity, cryptographic protocols, and system security.',
