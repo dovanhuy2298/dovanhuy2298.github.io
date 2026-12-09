@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Do Van Huy - Tech Lead & Fullstack Developer / AI Engineer. Open to new opportunities." />
+  <meta name="keywords" content="CV, resume, developer, java, angular, AI, LLM, RAG, fullstack, devops" />
+  <meta name="theme-color" content="#FAF9F5" />
+
+  <meta property="og:title" content="Do Van Huy - Tech Lead & Fullstack Developer / AI Engineer" />
+  <meta property="og:description" content="Tech Lead & Fullstack Developer / AI Engineer. Open to new opportunities." />
+  <meta property="og:image" content="assets/image/ava.jpg" />
+  <meta property="og:type" content="website" />
+
+  <title>Do Van Huy - Tech Lead & Fullstack Developer / AI Engineer</title>
+  <link rel="preload" href="assets/image/ava.jpg" as="image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" />
+  <script>
+    try {
+      var t = localStorage.getItem('cv-theme');
+      if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+    } catch (e) {}
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="tailwind-config.js" defer></script>
+  <script src="cv-data.js" defer></script>
+  <script src="cv-data.vi.js" defer></script>
+  <script src="cv-data.techlead.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+
+<body class="min-h-screen font-sans antialiased">
+  <nav class="no-print sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
+      <a href="#top" class="font-serif text-lg font-medium tracking-tight">Do Van Huy</a>
+      <div class="hidden items-center gap-1 md:flex">
+        <a class="button button-ghost" href="#skills" data-i18n="navSkills">Skills</a>
+        <a class="button button-ghost" href="#experience" data-i18n="navExperience">Experience</a>
+        <a class="button button-ghost" href="#education" data-i18n="navEducation">Education</a>
+        <a class="button button-ghost" href="#courses" data-i18n="navCourses">Courses</a>
+        <a class="button button-ghost" href="tools/index.html" data-i18n="navTools">Tools</a>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="langToggle" class="button button-outline gap-1.5" type="button" aria-label="Switch language">
+          <span data-lang-opt="en">EN</span><span class="text-muted-foreground">/</span><span data-lang-opt="vi">VI</span>
+        </button>
+        <button id="themeToggle" class="button button-outline" type="button" aria-label="Toggle dark mode" data-i18n-aria="themeAria">
+          <i class="fa-regular fa-moon"></i>
+        </button>
+        <details class="dl-menu relative">
+          <summary class="button button-primary cursor-pointer list-none" aria-label="Download CV" data-i18n-aria="downloadAria">
+            <i class="fa-solid fa-download"></i>
+            <span class="hidden sm:inline" data-i18n="download">Download CV</span>
+          </summary>
+          <div class="dl-panel absolute right-0 mt-2 w-56 rounded-lg border border-border bg-card p-1 shadow-sm">
+            <p class="px-3 pb-1 pt-2 text-xs font-medium uppercase tracking-wider text-muted-foreground">English</p>
+            <a class="button button-ghost w-full justify-start" href="assets/cv/DoVanHuy-CV.pdf" download><i class="fa-regular fa-file-pdf"></i> PDF</a>
+            <a class="button button-ghost w-full justify-start" href="assets/cv/DoVanHuy-CV.docx" download><i class="fa-regular fa-file-word"></i> Word (.docx)</a>
+            <p class="mt-1 border-t border-border px-3 pb-1 pt-3 text-xs font-medium uppercase tracking-wider text-muted-foreground">Tiếng Việt</p>
+            <a class="button button-ghost w-full justify-start" href="assets/cv/DoVanHuy-CV-vi.pdf" download><i class="fa-regular fa-file-pdf"></i> PDF</a>
+            <a class="button button-ghost w-full justify-start" href="assets/cv/DoVanHuy-CV-vi.docx" download><i class="fa-regular fa-file-word"></i> Word (.docx)</a>
+            <p class="mt-1 border-t border-border px-3 pb-1 pt-3 text-xs font-medium uppercase tracking-wider text-muted-foreground">English · Tech Lead</p>
+            <a class="button button-ghost w-full justify-start" href="assets/cv/DoVanHuy-CV-techlead.pdf" download><i class="fa-regular fa-file-pdf"></i> PDF</a>
+            <a class="button button-ghost w-full justify-start" href="assets/cv/DoVanHuy-CV-techlead.docx" download><i class="fa-regular fa-file-word"></i> Word (.docx)</a>
+            <p class="mt-1 border-t border-border px-3 pb-1 pt-3 text-xs font-medium uppercase tracking-wider text-muted-foreground">Tiếng Việt · Tech Lead</p>
+            <a class="button button-ghost w-full justify-start" href="assets/cv/DoVanHuy-CV-vi-techlead.pdf" download><i class="fa-regular fa-file-pdf"></i> PDF</a>
+            <a class="button button-ghost w-full justify-start" href="assets/cv/DoVanHuy-CV-vi-techlead.docx" download><i class="fa-regular fa-file-word"></i> Word (.docx)</a>
+          </div>
+        </details>
+      </div>
+    </div>
+  </nav>
+
+  <header id="top" class="border-b border-border">
+    <div class="mx-auto max-w-5xl px-4 py-14 md:py-20">
+      <div class="flex flex-col gap-8 sm:flex-row sm:items-center">
+        <img src="assets/image/ava.jpg" alt="Do Van Huy avatar" class="h-28 w-28 flex-shrink-0 rounded-full border border-border object-cover" />
+        <div>
+          <p class="badge mb-4 w-fit"><span class="status-dot"></span> <span data-i18n="status">Open to new opportunities</span></p>
+          <h1 class="text-5xl font-medium tracking-tight md:text-6xl">Do Van Huy</h1>
+          <p id="heroTagline" class="mt-3 text-lg text-primary">Tech Lead &amp; Fullstack Developer / AI Engineer</p>
+        </div>
+      </div>
+
+      <p id="heroSummary" class="mt-8 max-w-2xl text-lg leading-8 text-muted-foreground">
+        Fullstack Developer with strong Java/Spring, Angular, DevOps, and AI engineering experience. Experienced in building enterprise platforms, IoT systems, analytics products, and AI-assisted data workflows.
+      </p>
+
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a class="button button-primary" href="mailto:dovanhuy2298@gmail.com"><i class="fa-regular fa-envelope"></i> dovanhuy2298@gmail.com</a>
+        <a class="button button-outline" href="tel:+84339948132"><i class="fa-solid fa-phone"></i> +84 339 948 132</a>
+        <a class="button button-outline" href="https://github.com/dovanhuy2298" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> GitHub</a>
+        <a class="button button-outline" href="https://linkedin.com/in/dovanhuy2298" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+      </div>
+      <p class="mt-5 text-sm text-muted-foreground"><i class="fa-solid fa-location-dot mr-1.5"></i><span id="heroLocation">Hanoi, Vietnam</span><span class="mx-2">·</span><i class="fa-solid fa-cake-candles mr-1.5"></i><span id="heroDob">20/02/1998</span></p>
+    </div>
+  </header>
+
+<main class="mx-auto max-w-5xl px-4 py-12">
+    <section id="skills" class="scroll-mt-24">
+      <div class="mb-6 flex items-end justify-between gap-4">
+        <div>
+          <h2 class="section-title" data-i18n="navSkills">Skills</h2>
+          <p class="mt-2 text-muted-foreground" data-i18n="skillsSub">Core technologies and practical proficiency.</p>
+        </div>
+      </div>
+      <div id="skillsGrid" class="grid gap-4 md:grid-cols-3"></div>
+    </section>
+
+    <section id="experience" class="mt-16 scroll-mt-24">
+      <div class="mb-6">
+        <h2 class="section-title" data-i18n="navExperience">Experience</h2>
+        <p class="mt-2 text-muted-foreground" data-i18n="experienceSub">Selected work history and key project contributions.</p>
+      </div>
+      <p class="mb-5 flex items-center gap-2 text-sm text-muted-foreground"><i class="fa-regular fa-building"></i> <span id="companyLine">DFT Vietnam JSC · 2019 – Present</span></p>
+      <div id="experienceList" class="exp-list"></div>
+    </section>
+
+    <section id="education" class="mt-16 scroll-mt-24">
+      <div class="mb-6">
+        <h2 class="section-title" data-i18n="navEducation">Education</h2>
+      </div>
+      <div id="educationCard" class="cv-card p-6"></div>
+    </section>
+
+    <section id="courses" class="mt-16 scroll-mt-24">
+      <div class="mb-6">
+        <h2 class="section-title" data-i18n="navCourses">Courses</h2>
+        <p class="mt-2 text-muted-foreground" data-i18n="coursesSub">Focused training across backend, infrastructure, and AI.</p>
+      </div>
+      <div id="courseGrid" class="grid gap-4 md:grid-cols-2"></div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-border bg-muted/30 py-8">
+    <div class="mx-auto flex max-w-5xl flex-col gap-4 px-4 sm:flex-row sm:items-center sm:justify-between">
+      <div class="flex gap-3">
+        <a href="https://github.com/dovanhuy2298" target="_blank" rel="noopener noreferrer" class="button button-outline" aria-label="GitHub">
+          <i class="fa-brands fa-github"></i>
+        </a>
+        <a href="https://linkedin.com/in/dovanhuy2298" target="_blank" rel="noopener noreferrer" class="button button-outline" aria-label="LinkedIn">
+          <i class="fa-brands fa-linkedin"></i>
+        </a>
+      </div>
+      <p class="text-sm text-muted-foreground" data-i18n="footer">© 2026 Do Van Huy. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

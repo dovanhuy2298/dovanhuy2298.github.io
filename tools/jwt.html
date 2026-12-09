@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JWT Decoder & Verifier - Do Van Huy</title>
+  <meta name="description" content="Decode a JSON Web Token in your browser, read its claims, check expiry and verify HS256/384/512 signatures. Nothing is uploaded." />
+  <meta name="theme-color" content="#FAF9F5" />
+  <meta property="og:title" content="JWT Decoder & Verifier - Do Van Huy" />
+  <meta property="og:description" content="Decode a JSON Web Token in your browser, read its claims, check expiry and verify HS256/384/512 signatures. Nothing is uploaded." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://dovanhuy2298.github.io/assets/image/ava.jpg" />
+  <link rel="canonical" href="https://dovanhuy2298.github.io/tools/jwt.html" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" />
+  <script>
+    try {
+      var t = localStorage.getItem('cv-theme');
+      if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+    } catch (e) {}
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="tools.css" />
+  <script src="tailwind-config.js" defer></script>
+  <script src="tools.js" defer></script>
+  <script src="jwt.js" defer></script>
+</head>
+
+<body class="min-h-screen font-sans antialiased">
+  <div id="siteNav"></div>
+
+  <main class="mx-auto max-w-5xl px-4 py-10">
+    <header class="mb-8">
+      <h1 class="text-4xl font-medium tracking-tight md:text-5xl" data-i18n="h1"></h1>
+      <p class="mt-3 max-w-2xl text-lg leading-8 text-muted-foreground" data-i18n="intro"></p>
+    </header>
+    <section class="cv-card p-6">
+      <div class="mb-2 flex items-center justify-between">
+        <label class="label mb-0" for="token" data-i18n="tokenLabel"></label>
+        <button id="sampleBtn" class="button button-ghost" type="button"><i class="fa-solid fa-wand-magic-sparkles"></i><span data-i18n="sample"></span></button>
+      </div>
+      <textarea id="token" class="field" rows="5" spellcheck="false" autocomplete="off" data-i18n-placeholder="tokenPh"></textarea>
+      <p id="error" class="mt-2 hidden text-sm text-red-600"></p>
+    </section>
+
+    <div id="result" class="mt-6 hidden grid gap-6 md:grid-cols-2">
+      <section class="cv-card p-6">
+        <div class="mb-3 flex items-center justify-between">
+          <h2 class="text-xl font-medium" data-i18n="headerTitle"></h2>
+          <button class="button button-ghost" type="button" data-copy="header"><i class="fa-regular fa-copy"></i><span data-i18n="copy"></span></button>
+        </div>
+        <pre id="header" class="codeblock"></pre>
+      </section>
+      <section class="cv-card p-6">
+        <div class="mb-3 flex items-center justify-between">
+          <h2 class="text-xl font-medium" data-i18n="payloadTitle"></h2>
+          <button class="button button-ghost" type="button" data-copy="payload"><i class="fa-regular fa-copy"></i><span data-i18n="copy"></span></button>
+        </div>
+        <pre id="payload" class="codeblock"></pre>
+      </section>
+
+      <section id="claimsCard" class="cv-card p-6 md:col-span-2">
+        <h2 class="mb-3 text-xl font-medium" data-i18n="claimsTitle"></h2>
+        <div class="overflow-x-auto text-sm"><table class="w-full text-left"><tbody id="claimsBody"></tbody></table></div>
+      </section>
+
+      <section class="cv-card p-6 md:col-span-2">
+        <h2 class="mb-3 text-xl font-medium" data-i18n="signatureTitle"></h2>
+        <pre id="signature" class="codeblock"></pre>
+        <div id="secretWrap" class="mt-4">
+          <label class="label" for="secret" data-i18n="secretLabel"></label>
+          <input id="secret" class="field mono" type="text" autocomplete="off" spellcheck="false" data-i18n-placeholder="secretPh" />
+        </div>
+        <div id="verifyResult" class="mt-3"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="siteFooter"></div>
+</body>
+</html>

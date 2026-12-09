@@ -1,0 +1,20 @@
+{
+  "name": "dovanhuy2298.github.io",
+  "version": "1.0.0",
+  "scripts": {
+    "build:cv": "node scripts/build-cv.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dovanhuy2298/dovanhuy2298.github.io.git"
+  },
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/dovanhuy2298/dovanhuy2298.github.io/issues"
+  },
+  "homepage": "https://github.com/dovanhuy2298/dovanhuy2298.github.io#readme",
+  "devDependencies": {
+    "docx": "^9.16.2"
+  },
+  "private": true
+}
