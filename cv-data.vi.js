@@ -38,7 +38,8 @@ const vi = {
   skills: {
     'Coding Skills': {
       name: 'Kỹ năng lập trình',
-      level: 'Backend, frontend, dữ liệu và kỹ thuật AI'
+      level: 'Backend, frontend, dữ liệu và kỹ thuật AI',
+      items: { 'Other: Kafka, Redis, RabbitMQ, Apache Airflow, Spark': 'Khác: Kafka, Redis, RabbitMQ, Apache Airflow, Spark' }
     },
     'DevOps Skills': {
       name: 'Kỹ năng DevOps',

@@ -35,7 +35,7 @@ function renderProfile() {
   document.getElementById('heroSummary').textContent = view.profile.summary;
   document.getElementById('heroLocation').textContent = view.profile.location;
   document.getElementById('heroDob').textContent = view.profile.dob;
-  document.getElementById('companyLine').textContent = `${view.profile.company} · 2019 – ${ui('present')}`;
+  document.getElementById('companyLine').textContent = `${view.profile.company} · 2019 – 2026`;
 }
 
 function renderEducation() {
@@ -98,7 +98,7 @@ function renderSkills() {
     const rows = skill.items.some(item => item.years) ? skill.items.map(item => `
       <li class="skill-row">
         <span class="skill-name">${glyph(item)}${item.name}</span>
-        <span class="skill-meta">${item.level}<span class="skill-years">${item.years} ${ui(item.years === 1 ? 'year' : 'years')}</span></span>
+        <span class="skill-meta">${item.years ? `${item.level}<span class="skill-years">${item.years} ${ui(item.years === 1 ? 'year' : 'years')}</span>` : ''}</span>
       </li>`).join('') : '';
     return `
       <article class="cv-card p-6">

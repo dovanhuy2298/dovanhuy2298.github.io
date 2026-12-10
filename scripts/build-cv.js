@@ -104,7 +104,7 @@ function buildDocx(L) {
         spacing: { after: 10 },
         indent: { left: 220 },
         tabStops: [{ type: TabStopType.RIGHT, position: WIDTH }],
-        children: [run(i.name), run('	' + i.level + ' · ' + yearsText(i, L), { color: MUTED, size: 18 })]
+        children: i.years ? [run(i.name), run('	' + i.level + ' · ' + yearsText(i, L), { color: MUTED, size: 18 })] : [run(i.name)]
       })));
       return;
     }
@@ -196,7 +196,7 @@ function buildHtml(L) {
   const skillRows = skills.map(skill => {
     if (hasYears(skill)) {
       return '<p class="skillhead"><b>' + esc(skill.name) + '</b></p>' + skill.items.map(i =>
-        '<div class="row skill"><span>' + esc(i.name) + '</span><span class="muted small">' + esc(i.level + ' · ' + yearsText(i, L)) + '</span></div>').join('');
+        '<div class="row skill"><span>' + esc(i.name) + '</span><span class="muted small">' + (i.years ? esc(i.level + ' · ' + yearsText(i, L)) : '') + '</span></div>').join('');
     }
     const fam = familiarSkills(skill);
     return `<p><b>${esc(skill.name)}:</b> ${esc(coreSkills(skill).join(', '))}` +

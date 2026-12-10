@@ -36,7 +36,8 @@ const skills = [
       { name: 'Angular', years: 5, si: 'angular', level: 'Advanced', stars: 4 },
       { name: 'HTML / CSS', years: 7, si: 'html5', level: 'Expert', stars: 5 },
       { name: 'SQL (PostgreSQL, MSSQL)', years: 7, faIcon: 'fa-solid fa-database', level: 'Advanced', stars: 4 },
-      { name: 'Prompt / Skills Engineering', years: 3, faIcon: 'fa-solid fa-wand-magic-sparkles', level: 'Expert', stars: 5 }
+      { name: 'AI Engineering', years: 3, faIcon: 'fa-solid fa-wand-magic-sparkles', level: 'Expert', stars: 5 },
+      { name: 'Other: Kafka, Redis, RabbitMQ, Apache Airflow, Spark', faIcon: 'fa-solid fa-layer-group', stars: 4 }
     ]
   },
   {
@@ -75,7 +76,7 @@ const experiences = [
   {
     company: 'DFT Vietnam JSC',
     role: 'Fullstack Developer / AI Engineer',
-    date: '02/2026 - Present',
+    date: '02/2026 - 12/2026',
     project: 'Intelligent Document Management System',
     description: 'Enterprise platform that combines classic document management with an AI knowledge layer, so employees can store, find and understand large volumes of internal documents (including scans and foreign-language files) through search and chat.',
     highlights: [
