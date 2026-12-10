@@ -150,11 +150,11 @@ const vi = {
       ]
     },
     'Payment Gateway, Fraud Detection, Internal HR System': {
-      description: 'Ba dự án đầu tiên về thanh toán, an toàn và công cụ nội bộ: cổng thanh toán Google Play, quy trình phát hiện gian lận và hệ thống nhân sự nội bộ.',
+      description: 'Ba dự án đầu tiên về thanh toán, an toàn và công cụ nội bộ: cổng thanh toán Google Play, quy trình phát hiện gian lận và hệ thống nhân sự nội bộ. Vai trò tập trung vào bảo trì và hỗ trợ vận hành.',
       highlights: [
-        'Xử lý các giao dịch cổng thanh toán Google Play khối lượng lớn bằng Spring Boot.',
-        'Xây dựng quy trình phát hiện gian lận thời gian thực bằng Node.js và MongoDB.',
-        'Phát triển hệ thống nhân sự nội bộ bằng Spring Boot, Angular và MariaDB.'
+        'Bảo trì cổng thanh toán Google Play khối lượng lớn (Spring Boot): điều tra, xử lý các lỗi giao dịch phát sinh trên môi trường vận hành, giữ cho việc xử lý thanh toán ổn định.',
+        'Bảo trì quy trình phát hiện gian lận thời gian thực (Node.js, MongoDB): xử lý sự cố và sửa các lỗi phát sinh trong quá trình vận hành.',
+        'Bảo trì hệ thống nhân sự nội bộ (Spring Boot, Angular, MariaDB): xử lý các lỗi người dùng báo và các vấn đề phát sinh khi vận hành.'
       ]
     },
     'Internal Research Web Applications': {

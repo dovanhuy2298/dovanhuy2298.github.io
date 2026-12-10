@@ -208,11 +208,11 @@ const experiences = [
     role: 'Fresher Java Developer',
     date: '11/2019 - 06/2020',
     project: 'Payment Gateway, Fraud Detection, Internal HR System',
-    description: 'Three early projects covering payments, security and internal tooling: a Google Play payment gateway, a fraud-detection workflow and an internal HR system.',
+    description: 'Three early projects covering payments, security and internal tooling: a Google Play payment gateway, a fraud-detection workflow and an internal HR system. Role focused on maintenance and production support.',
     highlights: [
-      'Handled high-volume Google Play payment gateway transactions in Spring Boot.',
-      'Built a real-time fraud detection workflow with Node.js and MongoDB.',
-      'Developed the internal HR system with Spring Boot, Angular and MariaDB.'
+      'Maintained the high-volume Google Play payment gateway (Spring Boot): investigated and fixed production transaction errors and kept payment processing stable.',
+      'Maintained the real-time fraud detection workflow (Node.js, MongoDB): handled incidents and fixed bugs that came up in operation.',
+      'Maintained the internal HR system (Spring Boot, Angular, MariaDB): resolved user-reported bugs and operational issues.'
     ],
     stack: ['Java', 'Spring Boot', 'Angular', 'Node.js', 'MongoDB', 'MariaDB']
   },
