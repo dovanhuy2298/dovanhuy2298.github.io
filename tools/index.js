@@ -12,17 +12,17 @@
 
   Tool.init({
     en: {
-      title: 'Developer Tools - Do Van Huy',
-      description: 'Small browser-based developer tools: LLM token counter and RAG chunk preview, Kafka sizing calculator, JWT decoder and bcrypt hash generator.',
-      h1: 'Developer Tools',
-      intro: 'Small utilities I built for myself and use while working on AI, data and backend systems. They all run in your browser.',
+      title: 'Tools - Do Van Huy',
+      description: 'Small browser-based tools: LLM token counter and RAG chunk preview, Kafka sizing calculator, JWT decoder, bcrypt hash generator and a Vietnam 2026 tax calculator.',
+      h1: 'Tools',
+      intro: 'Small utilities I built, mostly for working on AI, data and backend systems, plus a tax calculator for everyday use. They all run in your browser.',
       open: 'Open tool'
     },
     vi: {
-      title: 'Công cụ cho lập trình viên - Do Van Huy',
-      description: 'Các công cụ nhỏ chạy trên trình duyệt: đếm token LLM và xem trước chunk RAG, tính kích thước cụm Kafka, giải mã JWT và tạo hash bcrypt.',
-      h1: 'Công cụ cho lập trình viên',
-      intro: 'Những tiện ích nhỏ tôi tự làm và dùng khi làm việc với hệ thống AI, dữ liệu và backend. Tất cả đều chạy trên trình duyệt của bạn.',
+      title: 'Công cụ - Do Van Huy',
+      description: 'Các công cụ nhỏ chạy trên trình duyệt: đếm token LLM và xem trước chunk RAG, tính kích thước cụm Kafka, giải mã JWT, tạo hash bcrypt và tính thuế cho người dân theo luật 2026.',
+      h1: 'Công cụ',
+      intro: 'Những tiện ích nhỏ tôi tự làm, chủ yếu cho công việc với hệ thống AI, dữ liệu và backend, kèm một công cụ tính thuế dùng hằng ngày. Tất cả đều chạy trên trình duyệt của bạn.',
       open: 'Mở công cụ'
     },
     onLang: render

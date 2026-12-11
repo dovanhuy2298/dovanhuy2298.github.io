@@ -17,6 +17,7 @@
   let lang = 'en';
   let page = { en: {}, vi: {} };
   let onLang = null;
+  let defaultLang = null;
 
   const t = key => (page[lang] && page[lang][key]) || COMMON[lang][key] || key;
 
@@ -80,7 +81,7 @@
   function setupLang() {
     let saved = null;
     try { saved = localStorage.getItem('cv-lang'); } catch (e) {}
-    lang = saved === 'vi' || saved === 'en' ? saved : (navigator.language || '').toLowerCase().startsWith('vi') ? 'vi' : 'en';
+    lang = saved === 'vi' || saved === 'en' ? saved : defaultLang ? defaultLang : (navigator.language || '').toLowerCase().startsWith('vi') ? 'vi' : 'en';
     document.getElementById('langToggle').addEventListener('click', () => {
       lang = lang === 'en' ? 'vi' : 'en';
       try { localStorage.setItem('cv-lang', lang); } catch (e) {}
@@ -101,6 +102,7 @@
   function init(config) {
     page = { en: config.en || {}, vi: config.vi || {} };
     onLang = config.onLang || null;
+    defaultLang = config.defaultLang || null;
     const start = () => {
       mountShell();
       setupTheme();

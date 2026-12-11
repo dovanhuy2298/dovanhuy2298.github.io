@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thuế đơn giản cho người dân 2026 - Do Van Huy</title>
+  <meta name="description" content="Tính thuế TNCN từ tiền lương (gross/net), thuế hộ kinh doanh và thuế thu nhập khác theo luật Việt Nam 2026. Chạy trên trình duyệt, không gửi dữ liệu." />
+  <meta name="theme-color" content="#FAF9F5" />
+  <meta property="og:title" content="Thuế đơn giản cho người dân 2026 - Do Van Huy" />
+  <meta property="og:description" content="Tính thuế TNCN từ tiền lương (gross/net), thuế hộ kinh doanh và thuế thu nhập khác theo luật Việt Nam 2026. Chạy trên trình duyệt, không gửi dữ liệu." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://dovanhuy2298.github.io/assets/image/ava.jpg" />
+  <link rel="canonical" href="https://dovanhuy2298.github.io/tools/thue.html" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" />
+  <script>
+    try {
+      var t = localStorage.getItem('cv-theme');
+      if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+    } catch (e) {}
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="tools.css" />
+  <script src="tailwind-config.js" defer></script>
+  <script src="tools.js" defer></script>
+  <script src="thue-core.js" defer></script>
+  <script src="thue.js" defer></script>
+</head>
+
+<body class="min-h-screen font-sans antialiased">
+  <div id="siteNav"></div>
+
+  <main class="mx-auto max-w-5xl px-4 py-10">
+    <header class="mb-6">
+      <h1 class="text-4xl font-medium tracking-tight md:text-5xl" data-i18n="h1"></h1>
+      <p class="mt-3 max-w-2xl text-lg leading-8 text-muted-foreground" data-i18n="intro"></p>
+      <p class="mt-3 max-w-3xl text-sm text-muted-foreground"><i class="fa-solid fa-scale-balanced mr-1.5"></i><span data-i18n="legal"></span></p>
+    </header>
+
+    <div class="mb-6 flex flex-wrap gap-2" role="tablist">
+      <button class="button button-primary" type="button" role="tab" data-tab="salary"><i class="fa-solid fa-briefcase"></i><span data-i18n="tabSalary"></span></button>
+      <button class="button button-outline" type="button" role="tab" data-tab="biz"><i class="fa-solid fa-store"></i><span data-i18n="tabBiz"></span></button>
+      <button class="button button-outline" type="button" role="tab" data-tab="other"><i class="fa-solid fa-coins"></i><span data-i18n="tabOther"></span></button>
+    </div>
+
+    <!-- ===== Salary ===== -->
+    <div id="tab-salary" data-panel>
+      <div class="grid gap-6 md:grid-cols-2">
+        <section class="cv-card p-6">
+          <h2 class="mb-4 text-xl font-medium" data-i18n="sInputs"></h2>
+          <div class="grid gap-4">
+            <div>
+              <label class="label" for="sMode" data-i18n="sModeL"></label>
+              <select id="sMode" class="field" data-calc>
+                <option value="g2n" data-i18n="sModeG"></option>
+                <option value="n2g" data-i18n="sModeN"></option>
+              </select>
+            </div>
+            <div>
+              <label class="label" for="sAmount"><span id="sAmountL"></span> (₫/<span data-i18n="perMonth"></span>)</label>
+              <input id="sAmount" class="field mono" type="text" inputmode="numeric" autocomplete="off" value="30.000.000" data-money data-calc />
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label class="label" for="sDeps" data-i18n="sDepsL"></label>
+                <input id="sDeps" class="field" type="number" min="0" step="1" value="0" data-calc />
+              </div>
+              <div>
+                <label class="label" for="sRes" data-i18n="sResL"></label>
+                <select id="sRes" class="field" data-calc>
+                  <option value="1" data-i18n="sResY"></option>
+                  <option value="0" data-i18n="sResN"></option>
+                </select>
+              </div>
+            </div>
+            <label class="flex items-center gap-2 text-sm"><input id="sHasIns" type="checkbox" checked data-calc /><span data-i18n="sHasInsL"></span></label>
+            <div id="sInsBox" class="grid gap-4">
+              <div>
+                <label class="label" for="sRegion" data-i18n="sRegionL"></label>
+                <select id="sRegion" class="field" data-calc>
+                  <option value="1" data-i18n="region1"></option>
+                  <option value="2" data-i18n="region2"></option>
+                  <option value="3" data-i18n="region3"></option>
+                  <option value="4" data-i18n="region4"></option>
+                </select>
+              </div>
+              <div>
+                <label class="label" for="sInsBase" data-i18n="sInsBaseL"></label>
+                <input id="sInsBase" class="field mono" type="text" inputmode="numeric" autocomplete="off" data-money data-calc data-i18n-placeholder="sInsBasePh" />
+              </div>
+            </div>
+            <details class="rounded-lg border border-border p-3">
+              <summary class="cursor-pointer text-sm font-medium" data-i18n="sMore"></summary>
+              <div class="mt-3 grid gap-4">
+                <div>
+                  <label class="label" for="sExempt" data-i18n="sExemptL"></label>
+                  <input id="sExempt" class="field mono" type="text" inputmode="numeric" autocomplete="off" data-money data-calc />
+                  <p class="mt-1 text-xs text-muted-foreground" data-i18n="sExemptHint"></p>
+                </div>
+                <div>
+                  <label class="label" for="sOtherDed" data-i18n="sOtherDedL"></label>
+                  <input id="sOtherDed" class="field mono" type="text" inputmode="numeric" autocomplete="off" data-money data-calc />
+                  <p class="mt-1 text-xs text-muted-foreground" data-i18n="sOtherDedHint"></p>
+                </div>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <section class="cv-card p-6">
+          <h2 class="mb-4 text-xl font-medium" data-i18n="results"></h2>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="stat"><div id="rNet" class="stat-value">0</div><div class="stat-label" data-i18n="rNetL"></div></div>
+            <div class="stat"><div id="rTax" class="stat-value">0</div><div class="stat-label" data-i18n="rTaxL"></div></div>
+          </div>
+          <table class="mt-4 w-full text-left text-sm"><tbody id="sRows"></tbody></table>
+          <p id="sRate" class="mt-3 text-sm text-muted-foreground"></p>
+          <button class="button button-outline mt-4" type="button" data-export="salary"><i class="fa-solid fa-file-excel"></i><span data-i18n="btnExport"></span></button>
+        </section>
+      </div>
+
+      <section id="sBracketCard" class="cv-card mt-6 p-6">
+        <h2 class="mb-3 text-xl font-medium" data-i18n="sBrackets"></h2>
+        <div class="overflow-x-auto text-sm">
+          <table class="w-full text-left">
+            <thead><tr class="text-muted-foreground">
+              <th class="py-2 pr-4 font-medium" data-i18n="bBand"></th>
+              <th class="py-2 pr-4 font-medium" data-i18n="bRange"></th>
+              <th class="py-2 pr-4 font-medium" data-i18n="bRate"></th>
+              <th class="py-2 pr-4 font-medium" data-i18n="bBase"></th>
+              <th class="py-2 font-medium" data-i18n="bTax"></th>
+            </tr></thead>
+            <tbody id="sBracketBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===== Household business ===== -->
+    <div id="tab-biz" data-panel class="hidden">
+      <div class="grid gap-6 md:grid-cols-2">
+        <section class="cv-card p-6">
+          <h2 class="mb-4 text-xl font-medium" data-i18n="bInputs"></h2>
+          <div class="grid gap-4">
+            <div>
+              <label class="label" for="bRev"><span data-i18n="bRevL"></span> (₫/<span data-i18n="perYear"></span>)</label>
+              <input id="bRev" class="field mono" type="text" inputmode="numeric" autocomplete="off" value="1.500.000.000" data-money data-calc />
+            </div>
+            <div>
+              <label class="label" for="bGroup" data-i18n="bGroupL"></label>
+              <select id="bGroup" class="field" data-calc>
+                <option value="goods" data-i18n="gGoods"></option>
+                <option value="produce" data-i18n="gProduce"></option>
+                <option value="service" data-i18n="gService"></option>
+                <option value="other" data-i18n="gOther"></option>
+                <option value="rental" data-i18n="gRental"></option>
+                <option value="agent" data-i18n="gAgent"></option>
+              </select>
+              <p id="bGroupRates" class="mt-1 text-xs text-muted-foreground"></p>
+            </div>
+            <div>
+              <label class="label" for="bExp"><span data-i18n="bExpL"></span> (₫/<span data-i18n="perYear"></span>)</label>
+              <input id="bExp" class="field mono" type="text" inputmode="numeric" autocomplete="off" value="1.200.000.000" data-money data-calc />
+              <p class="mt-1 text-xs text-muted-foreground" data-i18n="bExpHint"></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="cv-card p-6">
+          <h2 class="mb-4 text-xl font-medium" data-i18n="results"></h2>
+          <div id="bStatus" class="mb-3"></div>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="stat"><div id="bTotal" class="stat-value">0</div><div class="stat-label" data-i18n="bTotalL"></div></div>
+            <div class="stat"><div id="bEff" class="stat-value">0%</div><div class="stat-label" data-i18n="bEffL"></div></div>
+          </div>
+          <table class="mt-4 w-full text-left text-sm"><tbody id="bRows"></tbody></table>
+          <p id="bNote" class="mt-3 text-sm text-muted-foreground"></p>
+          <button class="button button-outline mt-4" type="button" data-export="biz"><i class="fa-solid fa-file-excel"></i><span data-i18n="btnExport"></span></button>
+        </section>
+      </div>
+    </div>
+
+    <!-- ===== Other income ===== -->
+    <div id="tab-other" data-panel class="hidden">
+      <div class="grid gap-6 md:grid-cols-2">
+        <section class="cv-card p-6">
+          <h2 class="mb-4 text-xl font-medium" data-i18n="oInputs"></h2>
+          <div class="grid gap-4">
+            <div>
+              <label class="label" for="oKind" data-i18n="oKindL"></label>
+              <select id="oKind" class="field" data-calc>
+                <option value="realEstate" data-i18n="kRealEstate"></option>
+                <option value="securities" data-i18n="kSecurities"></option>
+                <option value="invest" data-i18n="kInvest"></option>
+                <option value="capital" data-i18n="kCapital"></option>
+              </select>
+            </div>
+            <div>
+              <label class="label" for="oAmount"><span id="oAmountL"></span> (₫)</label>
+              <input id="oAmount" class="field mono" type="text" inputmode="numeric" autocomplete="off" value="3.000.000.000" data-money data-calc />
+            </div>
+            <div id="oCostBox">
+              <label class="label" for="oCost" data-i18n="oCostL"></label>
+              <input id="oCost" class="field mono" type="text" inputmode="numeric" autocomplete="off" data-money data-calc />
+              <p class="mt-1 text-xs text-muted-foreground" data-i18n="oCostHint"></p>
+            </div>
+          </div>
+        </section>
+        <section class="cv-card p-6">
+          <h2 class="mb-4 text-xl font-medium" data-i18n="results"></h2>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="stat"><div id="oTax" class="stat-value">0</div><div class="stat-label" data-i18n="rTaxL"></div></div>
+            <div class="stat"><div id="oRate" class="stat-value">0%</div><div class="stat-label" data-i18n="oRateL"></div></div>
+          </div>
+          <p id="oNote" class="mt-4 text-sm text-muted-foreground"></p>
+          <button class="button button-outline mt-4" type="button" data-export="other"><i class="fa-solid fa-file-excel"></i><span data-i18n="btnExport"></span></button>
+        </section>
+      </div>
+    </div>
+
+    <details class="cv-card mt-6 p-6">
+      <summary class="cursor-pointer text-lg font-medium" data-i18n="rules"></summary>
+      <ul class="bullets mt-4">
+        <li data-i18n="r1"></li><li data-i18n="r2"></li><li data-i18n="r3"></li><li data-i18n="r4"></li><li data-i18n="r5"></li><li data-i18n="r6"></li>
+      </ul>
+    </details>
+    <p class="mt-6 text-sm text-muted-foreground" data-i18n="disclaimer"></p>
+  </main>
+
+  <div id="siteFooter"></div>
+</body>
+</html>

@@ -31,5 +31,13 @@ const toolsList = [
       en: 'Generate bcrypt hashes with a chosen cost factor and check a password against a hash.',
       vi: 'Tạo hash bcrypt với cost tùy chọn và kiểm tra mật khẩu có khớp với hash không.'
     }
+  },
+  {
+    file: 'thue.html', icon: 'fa-solid fa-receipt',
+    title: { en: 'Simple Tax for Individuals (Vietnam 2026)', vi: 'Thuế đơn giản cho người dân (2026)' },
+    desc: {
+      en: 'Personal income tax on salary (gross/net), household business tax and tax on other income under the 2026 Vietnamese rules.',
+      vi: 'Tính thuế TNCN từ tiền lương (gross/net), thuế hộ kinh doanh và thuế thu nhập khác theo luật Việt Nam 2026.'
+    }
   }
 ];

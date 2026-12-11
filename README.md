@@ -22,7 +22,7 @@ Commit the generated files so the Download CV button works on GitHub Pages.
 ## Tools
 
 Small browser-based tools live in `tools/` (LLM token counter and RAG chunk preview, Kafka sizing
-calculator, JWT decoder, bcrypt hash/verify). They are static pages that run entirely in the browser.
+calculator, JWT decoder, bcrypt hash/verify, and `thue.html`, a Vietnam 2026 tax calculator for salary, household business and other income; rules live in `tools/thue-core.js`). They are static pages that run entirely in the browser.
 The tools are fully self-contained (own CSS, Tailwind config and catalogue `tools/tools-data.js`), so changing them never affects the CV page.
 
 ## Visit Website
